@@ -208,10 +208,10 @@
           '<li>If symptoms are strong on a given day, a lighter option or active rest is perfectly sensible, but not required. For many people, light activity even eases the pain.</li>' +
           '<li>If you use the pill or another hormonal contraceptive, your hormone pattern is different and phase predictions are less useful.</li></ul>' +
           '<h2>Warning signs</h2>' +
-          '<p>Missing your period for three months or more (without pregnancy or another known reason) is <b>not normal</b>, even for runners. It\'s often a sign of too little energy intake for the training load (RED-S) and can harm your bones and overall health. Very heavy bleeding or severe pain also needs a medical check.</p>' +
+          '<p>Take irregular or missing periods (without pregnancy or another known reason) seriously and talk to a doctor: in a systematic review they were linked to a <b>higher risk of stress fractures</b>. It\'s often a sign of too little energy intake for the training load (RED-S) and can harm your bones and overall health. Very heavy bleeding or severe pain also needs a medical check.</p>' +
           '<h2>In this plan</h2>' +
           '<p>This feature is entirely optional. The plan <b>estimates</b> phases from the dates you enter and, for hard sessions on period or pre-period days, suggests a lighter option. Nothing changes without your choice, and the data stays only in your browser.</p>' +
-          '<p class="learn-src"><b>Sources:</b> McNulty et al. (2020), <i>Sports Med</i> 50:1813–1827; Mountjoy et al. (2023), <i>Br J Sports Med</i> (RED-S).</p>'
+          '<p class="learn-src"><b>Sources:</b> McNulty et al. (2020), <i>Sports Med</i> 50:1813–1827; Mountjoy et al. (2023), <i>Br J Sports Med</i> (RED-S); Hulme et al. (2017), <i>Sports Med</i> 47:869–886.</p>'
       },
       returning: {
         title: 'Levels and returning to running',

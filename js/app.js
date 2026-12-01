@@ -4206,9 +4206,13 @@
     return G.factors(r.side, r.back, c.side || c.back || r.condition);
   }
   function gaitFactorKey(f, m) { return f.kind === 'two' ? (m.zone === 'good' ? 'good' : m.pos < 0.5 ? 'lo' : 'hi') : m.zone === 'good' ? 'good' : 'high'; }
+  // فاکتورهای فقط توصیفی: عدد نشون داده می‌شه، ولی بدون رنگ سبز/قرمز، حکم و توصیه‌ی اصلاحی.
+  // پرونیشن: پرونیشن متوسط پا با آسیب مرتبط نبود (Nielsen 2014) و شواهد بیومکانیک و آسیب کم و ناهمسوست (Ceyssens 2019)
+  var GAIT_DESCRIPTIVE = { pronation: 1 };
   function gaitFactorRow(f) {
     // unsure: عدد بین گام‌ها پراکنده بود؛ میانه نشون داده می‌شه با برچسب «نامطمئن»
     var F0 = 'gait.f.', K = F0 + f.id + '.', na = f.status === 'na', unsure = !na && f.conf === 'unsure', est = !na && (f.conf === 'est' || unsure);
+    var desc = !na && !!GAIT_DESCRIPTIVE[f.id];
     var ok = f.marks.filter(function (m) { return m.conf !== 'low'; }), two = f.marks.length > 1;
     var marks = ok.map(function (m, i) {
       // دو نشانگر روی هم (مثلاً هر دو صفر): دومی کمی جابه‌جا تا هر دو دیده بشن
@@ -4225,7 +4229,18 @@
     // متن بازشونده: این فاکتور چیه، وضعیت هر سمت، و یک جمله‌ی توصیفی (بدون تشخیص)
     var body = '<p>' + esc(T(K + 'what')) + '</p>';
     if (na) body += '<p>' + esc(fa(T(F0 + 'naWhy.' + (f.why || 'fewSteps'), { s: f.secs }))) + '</p>';
-    else {
+    else if (desc) {
+      // فقط عدد هر سمت و یک جمله‌ی منبع‌دار؛ بدون حکم «خوب/نیاز به اصلاح» و بدون توصیه‌ی تمرینی
+      var X0 = F0 + 'x.sub.';
+      body += '<ul class="gf-sides">' + f.marks.map(function (m) {
+        var parts = [];
+        if (m.conf !== 'low') { if (m.valgus != null) parts.push(T(X0 + 'valgus', { n: m.valgus })); if (m.rearfoot != null) parts.push(T(X0 + 'rearfoot', { n: m.rearfoot })); }
+        var z = parts.length ? parts.join(T('progress.sep')) : fa(T(F0 + 'naWhy.' + (m.why || 'fewSteps'), { s: m.secs }));
+        return '<li>' + esc(fa(T(F0 + 'sideLine', { s: T('gait.sideName.' + m.k), z: z }))) + '</li>';
+      }).join('') + '</ul>';
+      body = '<p class="gf-verdict"><b>' + esc(T(F0 + 'descriptive')) + '</b></p>' + body + '<p>' + esc(T(K + 'desc')) + '</p>';
+      if (est) body += '<p class="small muted">' + esc(T(F0 + 'estNote')) + '</p>';
+    } else {
       if (two) body += '<ul class="gf-sides">' + f.marks.map(function (m) {
         var z = m.conf === 'low' ? fa(T(F0 + 'naWhy.' + (m.why || 'fewSteps'), { s: m.secs })) : T(F0 + 'zone.' + m.zone) + (m.conf === 'est' ? ' (' + T(F0 + 'est') + ')' : m.conf === 'unsure' ? ' (' + T(F0 + 'unsure') + ')' : '');
         return '<li>' + esc(T(F0 + 'sideLine', { s: T('gait.sideName.' + m.k), z: z })) + '</li>';
@@ -4249,7 +4264,7 @@
     }
     var sub = T(K + 'sub');
     return '<details class="gf-row' + (na ? ' gf-na' : '') + '"><summary><span class="gf-name">' + esc(T(K + 't')) + (sub !== K + 'sub' ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
-      '<span class="gf-g"><span class="gf-bar gf-' + f.kind + (na ? ' gf-empty' : est ? ' gf-est' : '') + '" role="img" aria-label="' + esc(T(K + 't') + ': ' + (na ? T(F0 + 'na') : T(F0 + 'zone.' + f.zone))) + '">' + marks + '</span>' +
+      '<span class="gf-g"><span class="gf-bar gf-' + f.kind + (na ? ' gf-empty' : desc ? ' gf-desc' : est ? ' gf-est' : '') + '" role="img" aria-label="' + esc(T(K + 't') + ': ' + (na ? T(F0 + 'na') : desc ? T(F0 + 'descriptive') : T(F0 + 'zone.' + f.zone))) + '">' + marks + '</span>' +
       // دو سر گیج یک‌طرفه: سمت سبز «کم»، سمت قرمز «زیاد»؛ آهنگ گام برعکس (کمتر از معمول = دورتر از سبز)
       (f.kind === 'one' && !na ? '<span class="gf-ends"><span>' + esc(T(F0 + (f.id === 'cadence' ? 'high' : 'low'))) + '</span><span>' + esc(T(F0 + (f.id === 'cadence' ? 'low' : 'high'))) + '</span></span>' : '') +
       (tags.length ? '<span class="gf-tags">' + tags.map(function (x) { return '<span class="gf-tag">' + esc(x) + '</span>'; }).join('') + '</span>' : '') + '</span></summary>' +

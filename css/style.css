@@ -2089,6 +2089,8 @@ html.intro #app .login-import { opacity: 0; }
 .gf-one::before { background: linear-gradient(to right, var(--success) 0%, var(--success) 45%, var(--warning) 70%, var(--error) 100%); }
 [dir="rtl"] .gf-one::before { background: linear-gradient(to left, var(--success) 0%, var(--success) 45%, var(--warning) 70%, var(--error) 100%); }
 .gf-est::before { opacity: 0.45; }
+/* فقط توصیفی: نوار خنثی، بدون رنگ سبز/زرد/قرمز */
+.gf-bar.gf-desc::before, [dir="rtl"] .gf-bar.gf-desc::before { background: var(--surface-elevated); border: 1px solid var(--border); opacity: 1; }
 .gf-bar.gf-empty::before, [dir="rtl"] .gf-bar.gf-empty::before { background: repeating-linear-gradient(-45deg, var(--surface-elevated) 0 6px, var(--surface) 6px 12px); border: 1px dashed var(--border); opacity: 1; }
 
 .gf-m { position: absolute; top: 50%; inset-inline-start: 0; width: 20px; height: 20px; margin-inline-start: -10px; transform: translateY(-50%); border-radius: 50%;
