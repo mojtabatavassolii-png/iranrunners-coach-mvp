@@ -30,6 +30,14 @@ test('بُن‌سازی سبک', function () {
   assert.strictEqual(E.stem('کفش'), 'کفش');
 });
 
+test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد یا ادعای برتری', function () {
+  var e = KB.entries.filter(function (x) { return x.id === 'polarized'; })[0];
+  assert.strictEqual(e.review, 'unreviewed');
+  assert.ok(!/[0-9۰-۹]/.test(e.answer), 'عدد در متن');
+  assert.ok(/قطعی نیست/.test(e.answer));
+  assert.ok(!e.approved && !e.sources);
+});
+
 test('ساختار پایگاه دانش: ۱۳۱ مدخل، هیچ مدخل منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
   assert.strictEqual(KB.entries.length, 131);
   var ids = {};
