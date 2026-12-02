@@ -310,7 +310,7 @@
           '<h2>What does research say?</h2>' +
           '<p>A meta-analysis of 15 cohorts with about 47,000 adults (Paluch et al., 2022) found that more daily steps went with a lower risk of death in later years, up to a point where the extra benefit levelled off: about <b>6,000 to 8,000</b> steps a day for people 60 and over, and about <b>8,000 to 10,000</b> for people under 60.</p>' +
           '<ul><li>This is a statistical association, not proof that the steps themselves were the cause.</li>' +
-          '<li>In the same study, once total steps were taken into account, stepping speed showed no clear association; the total mattered more.</li></ul>' +
+          '<li>In the same study, once total steps were taken into account, time spent walking briskly showed no clear association, but the fastest half hour of the day was still linked to lower risk; the total number of steps mattered most.</li></ul>' +
           '<h2>How do I add steps?</h2>' +
           '<ul><li>Check your usual average over a few days first, then build up gradually; for example 1,000 more steps a day every few weeks.</li>' +
           '<li>Everyday steps (stairs, walking short trips) count too.</li></ul>' +
