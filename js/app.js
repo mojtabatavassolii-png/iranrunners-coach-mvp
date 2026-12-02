@@ -3600,7 +3600,8 @@
           Object.keys(C.RACE_DISTANCES).map(function (k) {
             var d = C.RACE_DISTANCES[k], tm = C.riegel(pb.timeSec, pb.distanceKm, d);
             return '<tr' + (k === g.type ? ' class="hl"' : '') + '><td>' + t(C.RACE_LABELS[k]) + '</td><td dir="ltr">' + fa(C.formatDuration(tm)) + '</td><td dir="ltr">' + fa(paceFmt(tm / d)) + '</td></tr>';
-          }).join('') + '</tbody></table></div>';
+          }).join('') + '</tbody></table></div>' +
+          '<p class="small muted">' + esc(T('race.predMarathonNote')) + '</p>';
       } else html += '<p>' + esc(T('race.predNeed')) + '</p>';
       html += '<a class="btn btn-outline" href="#fitness">' + esc(T('race.newTestOrPb')) + '</a></section>';
     }

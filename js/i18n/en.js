@@ -459,6 +459,7 @@
         steps: ['Start the first kilometres a little slower than target pace', 'Use the water stations'],
         how: 'Race day! Don\'t try anything new (shoes, food, clothing).',
         pred: ' Predicted time (Riegel, from your latest time trial/best time): about {time}.',
+        predMarathon: ' For the marathon this estimate is usually optimistic: in a study of recreational runners, this formula predicted marathon times at least 10 minutes too fast for half of the runners. Start more conservatively.',
         runwalk: ' Stick to your run-walk routine; the only goal is to reach the finish healthy.'
       },
       race2: {
@@ -1785,6 +1786,7 @@
       predTitle: 'Time prediction',
       predHelp: 'How is the prediction calculated?',
       predFor: 'Predicted time for {race}',
+      predMarathonNote: 'The marathon estimate is usually optimistic: in a study of recreational runners, this formula (Riegel) predicted marathon times at least 10 minutes too fast for half of the runners (Vickers & Vertosick, 2016).',
       avgPace: 'Average pace: {p} {pu}',
       thDist: 'Distance',
       thTime: 'Predicted time',

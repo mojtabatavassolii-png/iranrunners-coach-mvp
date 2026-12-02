@@ -2301,7 +2301,8 @@
     var d = RACE_DISTANCES[g.type];
     var steps = T('s.race.steps').slice();
     var h = T('s.race.how');
-    if (fit) h += T('s.race.pred', { time: formatDuration(riegel(fit.entry.timeSec, fit.entry.distanceKm, d)) });
+    // Riegel تا نیمه‌ماراتن خوبه ولی ماراتن رو خوش‌بینانه پیش‌بینی می‌کنه (Vickers & Vertosick 2016، BMC Sports Sci Med Rehabil 8:26)
+    if (fit) h += T('s.race.pred', { time: formatDuration(riegel(fit.entry.timeSec, fit.entry.distanceKm, d)) }) + (d >= 42 ? T('s.race.predMarathon') : '');
     if (level <= 1) h += T('s.race.runwalk');
     var rk = level <= 1 ? 'long' : (g.type === '5' || g.type === '10') ? 'short' : g.type === '21' ? 'half' : 'long';
     return attachWarmup({ type: 'race', km: round05(d), hardKm: round05(d), target: RACE_LABELS[g.type], steps: steps, how: h }, 'race', level, rk);
@@ -2457,7 +2458,7 @@
   function sideRaceLabel(r) { return (r.name ? r.name + T('progress.sep') : '') + raceDistLabel(r.km); }
   function makeSideRace(profile, r, level) {
     var fit = currentFitness(profile), h = T(r.mode === 'train' ? 's.race2.howTrain' : r.kind === 'test' ? 's.race2.howTest' : 's.race2.how');
-    if (fit) h += T('s.race.pred', { time: formatDuration(riegel(fit.entry.timeSec, fit.entry.distanceKm, r.km)) });
+    if (fit) h += T('s.race.pred', { time: formatDuration(riegel(fit.entry.timeSec, fit.entry.distanceKm, r.km)) }) + (r.km >= 42 ? T('s.race.predMarathon') : '');
     if (level <= 1) h += T('s.race.runwalk');
     var rk = level <= 1 || r.km > 21.2 ? 'long' : r.km <= 10 ? 'short' : 'half';
     return attachWarmup({ type: 'race', side: true, km: round05(r.km), hardKm: round05(r.km), target: sideRaceLabel(r), steps: T('s.race.steps').slice(), how: h }, 'race', level, rk);
