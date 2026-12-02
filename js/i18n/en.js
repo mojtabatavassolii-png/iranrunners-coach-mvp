@@ -579,7 +579,7 @@
       recentIllness: 'You ran less last week because of illness. Only start once you\'ve fully recovered; if you had a fever or a chest infection, wait a few more days.',
       injury: 'You\'ve recorded an injury or limitation. The plan starts from your current mileage and never goes more than 10% above it. Please consult a doctor or physiotherapist before starting.',
       age50: 'Over 50, volume grows more slowly (at most 20% above your current mileage).',
-      under18: 'Under 18, this plan should be followed under the supervision of a parent or coach.',
+      under18: 'This plan was designed for adults; under 18, it should be followed under the supervision of a parent or coach.',
       bmi: 'To reduce stress on your joints, volume grows more slowly; prefer soft surfaces (park, treadmill).',
       oneDay: 'With only one day a week, progress will be slow; if you can, free up at least 3 days.',
       elite: 'At level {level}, this plan is only a general framework; working with a personal coach and regular medical monitoring (blood tests, iron, recovery) is essential.'
