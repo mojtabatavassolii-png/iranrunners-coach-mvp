@@ -1569,7 +1569,7 @@
     recChk: {
       jump: 'This result is {d} VDOT better than your previous one.',
       levels: 'This result moves you from level {a} to {b}.',
-      gps: 'A run recorded with phone GPS exists on this day; GPS can overstate distance by 2–10%.',
+      gps: 'A run recorded with phone GPS exists on this day; GPS distance can be off by 2–10% either way.',
       confirm: 'If you are sure it was a full effort over an accurate distance (track, official race or measured course), tap Save again.'
     },
     levelUp: {
@@ -2258,7 +2258,7 @@
           body: '<ul><li><b>Easy pace is a range, not a single number:</b> its centre is about 70% of VDOT. The faster end is for good days, the slower end for heat, fatigue or poor sleep.</li>' +
             '<li><b>The talk test matters more than pace:</b> if you can\'t talk comfortably, slow down, even below the range.</li>' +
             '<li><b>Perceived effort (RPE) from 1 to 10:</b> easy 3–4, tempo and threshold 6–7, intervals 8–9. On trails and ultras, intensity is judged by RPE and time, not pace.</li>' +
-            '<li><b>Heart rate (optional):</b> if you enter your max and resting heart rate, the easy range = 60–75% of heart-rate reserve (Karvonen formula). Without a resting value, 65–78% of max. If you don\'t know your max, it\'s estimated from your age.</li>' +
+            '<li><b>Heart rate (optional):</b> if you enter your max and resting heart rate, the easy range = 60–75% of heart-rate reserve (Karvonen formula). Without a resting value, 65–78% of max. If you don\'t know your max but enter your resting heart rate, your max is estimated from your age.</li>' +
             '<li>Measure your resting heart rate in the morning, before getting up.</li></ul>'
         },
         fitness: {
