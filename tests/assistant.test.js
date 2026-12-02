@@ -319,4 +319,18 @@ test('سؤال‌های مرتبط بعد از پاسخ: از همون دسته�
   assert.deepStrictEqual(E.ask(idx, 'حالم خوب نیست', {}).related || [], []);
 });
 
+test('گمراه نشدن کاربر: عبارت‌های دیگه‌ی یک دسته، و ادامه‌ی گفت‌وگو با موضوع قبلی', function () {
+  [['برای ریکاوری چه کنم؟', 'g-recovery'], ['بهترین روش ریکاوری', 'g-recovery'], ['ریکاوری خوب یعنی چی', 'g-recovery'],
+   ['چطوری بدنم سریع تر ریکاوری بشه', 'g-recovery'], ['ریکاوری بعد از تمرین سخت', 'g-recovery'], ['برای آسیب ندیدن چیکار کنم', 'g-injury']].forEach(function (c) {
+    var r = E.ask(idx, c[0], {}); assert.strictEqual(r.kind, 'guide', c[0]); assert.strictEqual(r.id, c[1], c[0]);
+  });
+  assert.strictEqual(E.ask(idx, 'تغذیه بعد از تمرین', {}).id, 'recovery-food');
+  // «خب پیشنهادت چیه؟» بعد از پاسخ ریکاوری: راهنمای همون موضوع، نه برنامه‌های پیشنهادی
+  var f = E.ask(idx, 'خب پیشنهادت چیه؟', { prev: 'rest-days' });
+  assert.strictEqual(f.kind, 'guide'); assert.strictEqual(f.id, 'g-recovery');
+  assert.strictEqual(E.ask(idx, 'بیشتر توضیح بده', { prev: 'g-nutrition' }).id, 'g-nutrition');
+  // سؤال تازه با موضوع قبلی عوض نمی‌شه
+  assert.strictEqual(E.ask(idx, 'پروتئین روزانه چقدر', { prev: 'rest-days' }).id, 'protein');
+});
+
 console.log(passed + ' تست دستیار گذشت');

@@ -264,7 +264,11 @@
       // جواب سؤال فهمیده نشد: سؤال تازه حسابش کن
       if (fr) { pushBot(fr); return; }
     }
-    var r = E.ask(idx, text, ctx());
+    // موضوع آخرین پاسخ، برای ادامه‌ی گفت‌وگو («خب پیشنهادت چیه؟»)
+    var last = null;
+    for (var i = msgs.length - 2; i >= 0 && !last; i--) if (msgs[i].who === 'bot' && (msgs[i].r.kind === 'answer' || msgs[i].r.kind === 'guide') && msgs[i].r.id) last = msgs[i].r.id;
+    var c = ctx(); if (last) c.prev = last;
+    var r = E.ask(idx, text, c);
     if (r.kind === 'empty') return;
     // بدون رضایت فقط نوع پاسخ و شناسه‌ی مدخل (برای آمار بازخورد)؛ متن سؤال ذخیره نمی‌شه
     pushBot(r, text);

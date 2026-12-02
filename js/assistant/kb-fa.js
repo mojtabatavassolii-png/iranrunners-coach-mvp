@@ -54,7 +54,7 @@
         { id: 'food-before', label: 'قبل از تمرین' }, { id: 'race-food', label: 'قبل و روز مسابقه' }, { id: 'gels', label: 'حین دویدن بلند' },
         { id: 'hydration', label: 'آب و مایعات' }, { id: 'recovery-food', label: 'بعد از تمرین' }, { id: 'protein', label: 'پروتئین' },
         { id: 'caffeine', label: 'کافئین' }, { id: 'iron', label: 'آهن' }, { id: 'red-s', label: 'کم‌خوری و کمبود انرژی' }] },
-      { id: 'g-injury', title: 'پیشگیری از آسیب', words: ['پیشگیری از آسیب', 'جلوگیری از آسیب', 'پیشگیری از مصدومیت', 'آسیب دیدگی', 'آسیب'], parts: [
+      { id: 'g-injury', title: 'پیشگیری از آسیب', words: ['پیشگیری از آسیب', 'جلوگیری از آسیب', 'پیشگیری از مصدومیت', 'آسیب دیدگی', 'آسیب', 'آسیب ندیدن', 'آسیب نبینم', 'مصدوم نشدن', 'مصدوم نشم', 'جلوگیری از مصدومیت'], parts: [
         { id: 'injury-risk', label: 'چی خطر آسیب رو بالا می‌بره' }, { id: 'ten-percent', label: 'زیاد کردن تدریجی تمرین' },
         { id: 'warmup', label: 'گرم کردن' }, { id: 'strength', label: 'تمرین قدرتی' }, { id: 'stretching', label: 'کشش' },
         { id: 'soreness-vs-injury', label: 'کوفتگی یا آسیب؟' }, { id: 'red-flags', label: 'کی باید برم دکتر' }, { id: 'returning', label: 'برگشت بعد از وقفه' }] },
@@ -1116,7 +1116,7 @@
         sources: [{ ref: 'Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position', verified: 'memory' }, { ref: 'Jäger et al. (2017), ISSN Position Stand: Protein and Exercise, JISSN 14:20', verified: 'abstract' }, { ref: 'Kato et al. (2016), Protein requirements are elevated in endurance athletes after exercise as determined by the indicator amino acid oxidation method, PLoS One 11(6):e0157406', verified: 'abstract' }, { ref: 'Phillips & Van Loon (2011), Dietary protein for athletes: from requirements to optimum adaptation, J Sports Sci 29 Suppl 1:S29–38', verified: 'abstract' }],
         note: 'بازبینی ۲۰۲۶-۱۲-۰۲: حد پایین ۱٫۲ در چکیده‌ی Kato 2016 به‌عنوان «توصیه‌ی فعلی برای ورزشکاران استقامتی (۱٫۲ تا ۱٫۴)» آمده؛ همون مطالعه در روز تمرین پرحجم نیاز رو ۱٫۶۵ و توصیه رو ۱٫۸۳ تخمین زد. Phillips 2011: ۱٫۳ تا ۱٫۸. بازه‌ی ۱٫۲ تا ۲ از بیانیه‌ی ۲۰۱۶ (از حافظه)؛ ISSN ۱٫۴ تا ۲ و ۲۰ تا ۴۰ گرم هر ۳ تا ۴ ساعت (چکیده).' },
       { id: 'recovery-food', topic: 'تغذیه‌ی ورزشی', q: 'بعد از تمرین چی بخورم؟',
-        phrases: ['بعد دویدن چی بخورم', 'غذای ریکاوری', 'بعد لانگ ران', 'بعد تمرین گرسنمه'],
+        phrases: ['بعد دویدن چی بخورم', 'غذای ریکاوری', 'بعد لانگ ران', 'بعد تمرین گرسنمه', 'تغذیه بعد از تمرین', 'غذای بعد از تمرین', 'تغذیه بعد از دویدن'],
         keywords: ['ریکاوری', 'بخورم', 'غذا'],
         links: [], safety: 'none', status: 'ok', source: 'sources', approved: '2026-11-17',
         answer: 'بعد از تمرین سخت یا بلند، یک وعده با کربوهیدرات و حدود ۲۰ تا ۴۰ گرم پروتئین کمک می‌کنه زودتر ریکاوری کنی (مثلاً نون و پنیر و تخم‌مرغ، یا ماست و میوه). اگه تا جلسه‌ی بعد کمتر از ۸ ساعت وقت داری، زودتر بخور؛ وگرنه وعده‌ی معمولی بعدی هم کافیه.',

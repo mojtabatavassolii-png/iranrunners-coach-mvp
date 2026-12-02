@@ -391,7 +391,10 @@
     // «به درد می‌خوره» یعنی «مفیده»، نه درد
     var pain = hasAny(n.replace(/(^| )ب(ه )?(چه )?درد(ی|م|ت|ش)? ?(ن?می)?(خوره|خورن|بخوره)/g, ' '), PAIN);
     if (!pain && !inDomain(idx, qt) && !nearPhrase(idx, text)) return { kind: 'ood', answer: kb.texts.ood, suggestions: popular(kb, ctx, []) };
-    // ۳. راهنمای دسته (فقط سؤال کلی و بدون درد)
+    // ۳. ادامه‌ی گفت‌وگو: راهنمای موضوع آخرین پاسخ
+    var nf = n.replace(/[؟?!.،,]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!pain && ctx && ctx.prev && FOLLOW.test(nf)) { var gp = guideOf(idx, ctx.prev); if (gp) return guideResult(idx, gp, ctx); }
+    // ۴. راهنمای دسته (فقط سؤال کلی و بدون درد)
     if (!pain) { var gm = guideMatch(idx, n); if (gm) return guideResult(idx, gm, ctx); }
     // ۴. جست‌وجو
     var qreal = [], qg = trigrams(text), qw = qt.map(function (t, i) {
@@ -420,6 +423,13 @@
     if (ctx && ctx.debug) ctx.debug.ranked = ranked.slice(0, 5).map(function (r) { return [r.x.e.id, round(r.s), r.anchor]; }); // فقط برای آزمون
     var r1 = ranked[0], r2 = ranked[1];
     if (r1 && r1.anchor && r1.s >= T_ANSWER && (!r2 || r1.s - r2.s >= T_MARGIN || r1.x.e.topic === r2.x.e.topic && r1.s - r2.s >= T_MARGIN / 2)) return result(r1.x.e, r1.s, ctx);
+    // جواب روشنی نبود ولی اسم یک دسته اومده («بهترین روش ریکاوری»): به‌جای حدس، راهنمای همون دسته
+    // فقط وقتی نزدیک‌ترین مدخل‌ها همه از همون دسته‌ان (نه «با کوفتگی پیاده‌روی برم؟» که به دسته‌ی دیگه می‌خوره)
+    var gx = guideMention(idx, n);
+    if (gx && gx.id !== 'g-walking') {
+      var near2 = ranked.filter(function (r) { return r.word && r.s >= T_SUGGEST * 0.6 && r.x.e.status !== 'pending'; }).slice(0, 2);
+      if (near2.length && near2.every(function (r) { return gx.parts.some(function (p) { return p.id === r.x.e.id; }); })) return guideResult(idx, gx, ctx);
+    }
     // پیشنهاد فقط مدخل‌هایی که جواب دارن
     // و دست‌کم یک کلمه‌ی واقعاً مشترک («آهنگ» به «آهن» پیشنهاد نمی‌ده)
     var sug = ranked.filter(function (r) { return r.s >= T_SUGGEST && r.word && r.x.e.status !== 'pending'; }).slice(0, 3).map(function (r) { return { id: r.x.e.id, q: r.x.e.q, score: round(r.s) }; });
@@ -436,7 +446,21 @@
   ('چیه چی چه چیست چیا یعنی شامل چیزهایی چیزایی چیزها چیز میشه میشود میشن هست است هستن همه همهچیز درباره دربارهی درمورد مورد راجع راجب ' +
    'به در از با و را رو من برای توضیح بده بدین بدید بگو بگین بگید کامل جامع کلی راهنما راهنمایی چطور چطوری چجوری چگونه انجام بدم بدیم ' +
    'کنم کنیم کرد داره دارد اطلاعات میخوام میخواستم لطفا یه یک سوال سوالی دارم بیشتر بدونم بدونیم بخونم نکته نکات اصول مهم ' +
-   'اصلا کار کارهای کارای ای ی ها').split(' ').forEach(function (w) { if (w) GUIDE_FILL[normalize(w)] = 1; });
+   'اصلا کار کارهای کارای ای ی ها چیکار چکار بکنم بشه بشم بهترین روش روشهای راه راههای خوب سخت سنگین').split(' ').forEach(function (w) { if (w) GUIDE_FILL[normalize(w)] = 1; });
+  // ادامه‌ی گفت‌وگو بدون موضوع تازه: «خب پیشنهادت چیه؟»، «بیشتر توضیح بده»
+  var FOLLOW = /^((خب|خوب|پس|اوکی|باشه|حالا|خب پس) )?(پیشنهادت|پیشنهاد تو|نظرت|توصیت|توصیه ات|توصیه ت|چی پیشنهاد میکنی|چی توصیه میکنی|چیکار کنم|چکار کنم|چی کار کنم|بیشتر توضیح بده|بیشتر بگو|یعنی چی|بعدش چی|دیگه چی|خب که چی)( چیه| چی هست| هست)?$/;
+  function guideOf(idx, id) {
+    var g = (idx.guides || []).filter(function (G) { return G.g.id === id; })[0] || (idx.guides || []).filter(function (G) { return G.g.parts.some(function (p) { return p.id === id; }); })[0];
+    return g ? g.g : null;
+  }
+  // اسم یک دسته در سؤال، حتی با کلمه‌های دیگه (برای وقتی جواب روشنی پیدا نشد)
+  function guideMention(idx, n) {
+    for (var i = 0; i < (idx.guides || []).length; i++) {
+      var G = idx.guides[i];
+      for (var j = 0; j < G.words.length; j++) if ((' ' + n + ' ').indexOf(' ' + G.words[j] + ' ') >= 0) return G.g;
+    }
+    return null;
+  }
   function guideMatch(idx, n) {
     for (var i = 0; i < (idx.guides || []).length; i++) {
       var G = idx.guides[i], rest = null;
