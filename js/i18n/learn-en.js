@@ -357,17 +357,17 @@
         summary: 'Choosing comfortable shoes, and a few easy minutes at the start and end of each session.',
         body:
           '<h2>Shoes</h2>' +
-          '<ul><li><b>Comfort comes first:</b> a shoe that feels comfortable from the start and does not press anywhere. Research on sports shoes suggests perceived comfort is a better guide than technical features such as pronation control.</li>' +
+          '<ul><li><b>Comfort comes first:</b> a shoe that feels comfortable from the start and does not press anywhere. Researchers have proposed that perceived comfort is a better guide than technical features such as pronation control, and choosing shoes by foot shape has little solid support.</li>' +
           '<li>Leave room for your toes. A common tip is to try shoes on late in the day, when feet are slightly larger.</li>' +
           '<li>Wear new shoes on a few short walks before a long one.</li>' +
-          '<li>Sports socks without rough seams that wick moisture (rather than plain cotton) lower the chance of blisters.</li></ul>' +
+          '<li>Comfortable sports socks without rough seams that wick moisture (rather than plain cotton) may help prevent blisters; this is common advice without strong evidence.</li></ul>' +
           '<h2>Warm-up</h2>' +
           '<p>A few minutes of easy walking before the brisk part raises your heart rate and breathing gradually and warms up your muscles. Long static stretching before exercise is not needed.</p>' +
           '<h2>Cool-down</h2>' +
           '<p>A few minutes of easy walking at the end brings your breathing back to normal. Evidence that cooling down prevents next-day soreness is weak, but an easy finish feels better.</p>' +
           '<h2>In this plan</h2>' +
           '<p>Brisk and power-interval sessions include a few minutes of easy warm-up and cool-down, listed in the session details.</p>' +
-          '<p class="learn-src"><b>Sources:</b> Nigg et al. (2015), <i>Br J Sports Med</i> 49:1290–1294 (shoe comfort); Bishop (2003), <i>Sports Med</i>; Behm et al. (2016), <i>Appl Physiol Nutr Metab</i>; Van Hooren &amp; Peake (2018), <i>Sports Med</i>.</p>'
+          '<p class="learn-src"><b>Sources:</b> Nigg et al. (2015), <i>Br J Sports Med</i> 49:1290–1294 (shoe comfort); Relph et al. (2022), <i>Cochrane Database Syst Rev</i> CD013368; Bishop (2003), <i>Sports Med</i>; Behm et al. (2016), <i>Appl Physiol Nutr Metab</i>; Van Hooren &amp; Peake (2018), <i>Sports Med</i>.</p>'
       },
       walkSafe: {
         title: 'Walking in later life and with joint pain',

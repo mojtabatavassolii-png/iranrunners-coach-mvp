@@ -38,8 +38,8 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
   assert.ok(!e.approved && !e.sources);
 });
 
-test('ساختار پایگاه دانش: ۱۳۲ مدخل، فقط مدخل آلودگی هوا منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
-  assert.strictEqual(KB.entries.length, 132);
+test('ساختار پایگاه دانش: ۱۳۳ مدخل، فقط مدخل‌های آلودگی هوا و کفش کربنی منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
+  assert.strictEqual(KB.entries.length, 133);
   var ids = {};
   KB.entries.forEach(function (e) {
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۳۲ مدخل، فقط مدخل آل
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }), ['air-pollution']);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'carbon-shoes']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 
