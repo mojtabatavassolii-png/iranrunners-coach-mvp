@@ -455,7 +455,7 @@
       race: {
         ultraHow: 'Race day! Don\'t try anything new (shoes, food, clothing). Pace by effort (RPE), not by pace; the first half should feel easy.',
         ultraEst: ' Very rough estimated time: about {time} (equivalent to {km:d} {u} of flat running).',
-        ultraSteps: ['Start very conservatively; walk the steep climbs', 'Eat and drink every 30–45 minutes', 'Take the descents under control to save your quads for the finish', 'Check the mandatory race gear (water, headlamp, warm layer)'],
+        ultraSteps: ['Start very conservatively; walk the steep climbs', 'Sip every 20–30 minutes and eat regularly', 'Take the descents under control to save your quads for the finish', 'Check the mandatory race gear (water, headlamp, warm layer)'],
         steps: ['Start the first kilometres a little slower than target pace', 'Use the water stations'],
         how: 'Race day! Don\'t try anything new (shoes, food, clothing).',
         pred: ' Predicted time (Riegel, from your latest time trial/best time): about {time}.',
