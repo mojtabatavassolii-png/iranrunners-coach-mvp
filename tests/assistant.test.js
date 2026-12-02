@@ -38,8 +38,8 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
   assert.ok(!e.approved && !e.sources);
 });
 
-test('ساختار پایگاه دانش: ۱۳۱ مدخل، هیچ مدخل منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
-  assert.strictEqual(KB.entries.length, 131);
+test('ساختار پایگاه دانش: ۱۳۲ مدخل، فقط مدخل آلودگی هوا منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
+  assert.strictEqual(KB.entries.length, 132);
   var ids = {};
   KB.entries.forEach(function (e) {
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۳۱ مدخل، هیچ مدخل من
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.strictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).length, 0);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }), ['air-pollution']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 

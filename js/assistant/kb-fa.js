@@ -767,6 +767,16 @@
         sources: [{ ref: 'Castellani et al. (2021), Curr Sports Med Rep 20(11):594–607', verified: 'abstract' }],
         note: 'بیانیه درباره‌ی سرمازدگی و افت دمای بدنه، ولی فهرست نشونه‌ها و «مالش نده» از حافظه‌ست و باید با متن چک بشه. ۱۱۵ اورژانس ایرانه.' },
 
+      // آلودگی هوا: پیش‌نویس منبع‌دار، منتظر تأیید صاحب پروژه یا پزشک؛ تا تأیید نشه دستیار متن «در دست بررسی» رو نشون می‌ده.
+      { id: 'air-pollution', topic: 'آلودگی هوا', q: 'وقتی هوا آلوده‌ست بدوم؟',
+        phrases: ['هوا آلوده ست بدوم', 'آلودگی هوا و دویدن', 'دویدن تو هوای آلوده', 'شاخص آلودگی بالاست', 'ریزگرد', 'ماسک بزنم بدوم'],
+        keywords: ['آلودگی', 'آلوده', 'ریزگرد', 'دود', 'AQI', 'ماسک'],
+        answer: '', pendingText: PENDING, links: [], safety: 'caution', source: '', status: 'pending', review: 'unreviewed',
+        draft: 'در بیشتر روزها، فایده‌ی دویدن از ضرر هوای شهر بیشتره، ولی در آلودگی خیلی زیاد ممکنه این برعکس بشه. در روزهای آلوده: مسیر دور از خیابون‌های پرترافیک رو انتخاب کن، جلسه رو کوتاه‌تر یا آسون‌تر کن، یا داخل بدو. اگه آسم یا بیماری قلبی داری، با پزشکت مشورت کن.',
+        sources: [{ ref: 'Tainio et al. (2016), Can air pollution negate the health benefits of cycling and walking?, Prev Med 87:233–236', verified: 'abstract' },
+          { ref: 'Tainio et al. (2021), Air pollution, physical activity and health: a mapping review of the evidence, Environ Int 147:105954', verified: 'fulltext' },
+          { ref: 'Kim et al. (2021), Association of the combined effects of air pollution and changes in physical activity with cardiovascular disease in young adults, Eur Heart J 42(25):2487–2497', verified: 'abstract' }],
+        note: 'بازبینی‌نشده (۲۰۲۶-۱۲-۰۲)، knowledge/air-pollution/. «کوتاه‌تر یا آسون‌تر» نتیجه‌گیری از Tainio 2016 و Kim 2021ـه، نه نقل مستقیم. مرز عددی AQI عمداً نیومده چون منبع خونده‌شده‌ای نداشت.' },
       // ===== کوفتگی، گرفتگی و درد پهلو: پیش‌نویس منبع‌دار، تأییدشده‌ی صاحب پروژه (۲۰۲۶-۱۱-۱۷) =====
       { id: 'doms', topic: 'کوفتگی و آسیب', q: 'چرا دو روز بعد از تمرین عضله‌هام کوفته‌ست؟',
         phrases: ['کوفتگی عضلات', 'بدن درد بعد تمرین', 'عضلاتم کوفته ست', 'کوفتگی بعد سرازیری', 'اسید لاکتیک'],
