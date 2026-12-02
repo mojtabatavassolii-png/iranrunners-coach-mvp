@@ -45,7 +45,7 @@ test('ساختار پایگاه دانش: ۱۳۱ مدخل، هیچ مدخل من
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
     assert.ok(e.q && e.topic && Array.isArray(e.phrases) && Array.isArray(e.keywords), e.id);
     assert.ok(['none', 'caution', 'urgent'].indexOf(e.safety) >= 0, e.id);
-    if (e.sources) assert.ok((e.status === 'pending' ? e.draft : e.approved) && e.sources.length && e.sources.every(function (x) { return x.ref && ['secondary', 'abstract', 'memory'].indexOf(x.verified) >= 0; }), 'منبع ' + e.id);
+    if (e.sources) assert.ok((e.status === 'pending' ? e.draft : e.approved) && e.sources.length && e.sources.every(function (x) { return x.ref && ['secondary', 'abstract', 'fulltext', 'memory'].indexOf(x.verified) >= 0; }), 'منبع ' + e.id);
     if (e.status === 'pending') { assert.strictEqual(e.answer, '', e.id); return; }
     assert.strictEqual(e.status, 'ok', e.id);
     assert.ok(e.answer && e.source, 'پاسخ و منبع ' + e.id);
