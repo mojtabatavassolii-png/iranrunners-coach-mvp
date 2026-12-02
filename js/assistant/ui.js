@@ -24,6 +24,7 @@
     report: 'گزارش مشکل', reportPh: 'مشکل رو کوتاه بنویس (بدون اطلاعات شخصی)',
     reportConsent: 'متن گزارش، نسخه‌ی اپ و صفحه‌ای که روش بودی ذخیره می‌شه.',
     typing: 'دستیار گام داره می‌نویسه…', learn: 'مطلب: ', src: 'منبع: ', chip: 'سؤال داری؟ از دستیار بپرس',
+    related: 'سؤال‌های مرتبط:', more: 'توضیح کامل',
     // تنظیمات
     labTitle: 'آزمایشی', labSub: 'دستیار گام', on: 'روشن', off: 'خاموش', toggle: 'دستیار گام (آزمایشی)',
     toggleHint: 'یک دستیار ساده که از روی مطالب آموزش جواب می‌ده؛ بدون اینترنت و بدون هوش مصنوعی.',
@@ -141,8 +142,17 @@
       h += '<div class="ga-sug ga-opts">' + r.options.map(function (o) { return '<button type="button" class="ga-chip" data-ga-opt="' + esc(o.v) + '">' + esc(o.label) + '</button>'; }).join('') +
         '<button type="button" class="linklike ga-skip" data-ga-skip="1">' + esc(KB.intake.skip) + '</button></div>';
     }
+    // راهنمای دسته: هر بخش با جمله‌ی اول پاسخش و دکمه‌ی توضیح کامل
+    if (r.kind === 'guide' && r.parts && r.parts.length) {
+      h += '<ol class="ga-guide">' + r.parts.map(function (p) {
+        return '<li><b>' + esc(p.label) + ':</b> ' + esc(p.text) + ' <button type="button" class="ga-more" data-ga-pick="' + esc(p.id) + '" aria-label="' + esc(S.more + ': ' + p.label) + '">' + esc(S.more) + '</button></li>';
+      }).join('') + '</ol>';
+    }
     if (r.suggestions && r.suggestions.length) {
       h += '<div class="ga-sug">' + r.suggestions.map(function (s) { return '<button type="button" class="ga-chip" data-ga-pick="' + esc(s.id) + '">' + esc(s.q) + '</button>'; }).join('') + '</div>';
+    }
+    if (r.related && r.related.length) {
+      h += '<p class="ga-rel">' + esc(S.related) + '</p><div class="ga-sug">' + r.related.map(function (s) { return '<button type="button" class="ga-chip" data-ga-pick="' + esc(s.id) + '">' + esc(s.q) + '</button>'; }).join('') + '</div>';
     }
     var links = (r.links || []).map(linkHtml).filter(Boolean);
     if (links.length) h += '<div class="ga-links">' + links.join('') + '</div>';
@@ -155,7 +165,7 @@
       h += '<p class="ga-next">' + esc(r.next.text) + (nl ? ' ' + nl : '') + '</p>';
     }
     var canTeam = r.kind === 'none' || r.kind === 'pending' || r.kind === 'suggest' || m.fb === 'n';
-    if ((r.kind === 'answer' || r.kind === 'urgent') && !m.fb) {
+    if ((r.kind === 'answer' || r.kind === 'urgent' || r.kind === 'guide') && !m.fb) {
       h += '<div class="ga-fb"><span>' + esc(S.helpful) + '</span><button type="button" class="ga-fbb" data-ga-fb="y">' + esc(S.yes) + '</button><button type="button" class="ga-fbb" data-ga-fb="n">' + esc(S.no) + '</button></div>';
     } else if (m.fb) h += '<p class="ga-small">' + esc(S.thanks) + '</p>';
     if (canTeam && m.q && !m.sent) {
@@ -460,7 +470,7 @@
     var box = document.querySelector('#ga-admin .ga-astats');
     if (!box) return;
     var s = adminStats();
-    var title = function (id) { var e = KB.entries.filter(function (x) { return x.id === id; })[0]; return e ? e.q : id; };
+    var title = function (id) { var e = KB.entries.filter(function (x) { return x.id === id; })[0], g = (KB.guides || []).filter(function (x) { return x.id === id; })[0]; return e ? e.q : g ? g.title : id; };
     box.innerHTML =
       list(S.unanswered, s.unanswered, function (q) { return esc(q.q) + ' <span class="muted">، ' + esc(q.kind) + (q.id ? '، ' + esc(q.id) : '') + '</span>'; }) +
       list(S.frequent, s.frequent, function (g) { return esc(g.q) + ' <b>×' + api.num(g.n) + '</b>'; }) +

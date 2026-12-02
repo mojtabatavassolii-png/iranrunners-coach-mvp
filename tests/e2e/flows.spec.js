@@ -550,6 +550,18 @@ test('دستیار گام: تب نوار پایین، پاسخ، هشدار ای
   await sheet.locator('[data-ga-skipanim]').click({ force: true });
   await expect(sheet.locator('.ga-caret')).toHaveCount(0);
   await expect(sheet.locator('.ga-bot').last()).toContainText('۸۰');
+  // راهنمای دسته: سؤال کلی همه‌ی بخش‌ها رو با «توضیح کامل» نشون می‌ده؛ بعد از پاسخ، سؤال‌های مرتبط
+  await sheet.locator('.ga-in').fill('ریکاوری شامل چه چیزهایی میشه؟');
+  await sheet.locator('.ga-send').click();
+  await expect(sheet.locator('.ga-caret')).toHaveCount(0);
+  const guide = sheet.locator('.ga-bot').last();
+  await expect(guide.locator('.ga-guide li')).toHaveCount(10);
+  await expect(guide.locator('.ga-guide li').first()).toContainText('خواب');
+  await guide.locator('.ga-more').nth(5).click();
+  await expect(sheet.locator('.ga-caret')).toHaveCount(0);
+  await expect(sheet.locator('.ga-bot').last()).toContainText('ماساژ');
+  await expect(sheet.locator('.ga-bot').last().locator('.ga-rel')).toBeVisible();
+  await expect(sheet.locator('.ga-bot').last().locator('.ga-chip')).toHaveCount(3);
   // پاسخ شخصی: پیس ایزی خود کاربر (عدد از برنامه، نه جای‌نگهدار)
   await sheet.locator('.ga-in').fill('پیس ایزیم چنده؟');
   await sheet.locator('.ga-send').click();

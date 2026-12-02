@@ -22,6 +22,8 @@
       suggest: 'مطمئن نیستم منظورت کدومه. یکی از این‌هاست؟',
       none: 'این یکی رو هنوز بلد نیستم! سؤالت رو برای تیم گام بفرست تا یادش بگیرم. تا اون موقع شاید این‌ها به کارت بیاد:',
       pending: PENDING,
+      // راهنمای دسته: فقط فهرست بخش‌ها؛ متن هر بخش جمله‌ی اول پاسخ تأییدشده‌ی خودشه
+      guide: 'همه‌چیز درباره‌ی «{title}» در {n} بخش. روی هر بخش بزن تا کامل توضیح بدم:',
       // جمله‌های اضافه از داده‌ی خود کاربر (فقط دونده؛ متن از راهنمای سطح‌بندی و هدف مسابقه‌ی اپ)
       plus: {
         tier: 'برای سطح تو ({levelNum}) برنامه این‌طوره: {tier}',
@@ -40,6 +42,55 @@
     // پیشنهادهای پرکاربرد برای وقتی جواب نداریم
     popular: ['today-session', 'easy-pace', 'why-gaam'],
     popularWalk: ['daily-start', 'walk150', 'why-gaam'],
+    // راهنمای هر دسته: سؤال کلی («ریکاوری چیه؟»، «ریکاوری شامل چی میشه؟»، «همه چیز درباره‌ی تغذیه») فهرست همه‌ی بخش‌ها رو می‌گیره.
+    // فقط شناسه‌ی مدخل‌های موجود و یک برچسب کوتاه؛ هیچ متن پزشکی تازه‌ای اینجا نیست. مدخل منتظر تأیید نشون داده نمی‌شه.
+    guides: [
+      { id: 'g-recovery', title: 'ریکاوری', words: ['ریکاوری', 'بازیابی', 'ریکاوری بدن', 'ریکاوری بعد از تمرین'], parts: [
+        { id: 'sleep', label: 'خواب' }, { id: 'rest-days', label: 'روز استراحت و روز آسون' }, { id: 'deload', label: 'هفته‌ی سبک' },
+        { id: 'recovery-run', label: 'دویدن ریکاوری' }, { id: 'recovery-food', label: 'غذای بعد از تمرین' },
+        { id: 'recovery-methods', label: 'ماساژ، آب سرد و فوم‌رولر' }, { id: 'doms', label: 'کوفتگی' }, { id: 'run-while-sore', label: 'دویدن با بدن کوفته' },
+        { id: 'overtraining', label: 'نشونه‌های بیش‌تمرینی' }, { id: 'post-race', label: 'ریکاوری بعد از مسابقه' }] },
+      { id: 'g-nutrition', title: 'تغذیه‌ی ورزشی', words: ['تغذیه', 'تغذیه ورزشی', 'تغذیه ی ورزشی', 'تغذیه دونده', 'تغذیه ی دونده', 'تغذیه برای دویدن', 'غذا و دویدن'], parts: [
+        { id: 'food-before', label: 'قبل از تمرین' }, { id: 'race-food', label: 'قبل و روز مسابقه' }, { id: 'gels', label: 'حین دویدن بلند' },
+        { id: 'hydration', label: 'آب و مایعات' }, { id: 'recovery-food', label: 'بعد از تمرین' }, { id: 'protein', label: 'پروتئین' },
+        { id: 'caffeine', label: 'کافئین' }, { id: 'iron', label: 'آهن' }, { id: 'red-s', label: 'کم‌خوری و کمبود انرژی' }] },
+      { id: 'g-injury', title: 'پیشگیری از آسیب', words: ['پیشگیری از آسیب', 'جلوگیری از آسیب', 'پیشگیری از مصدومیت', 'آسیب دیدگی', 'آسیب'], parts: [
+        { id: 'injury-risk', label: 'چی خطر آسیب رو بالا می‌بره' }, { id: 'ten-percent', label: 'زیاد کردن تدریجی تمرین' },
+        { id: 'warmup', label: 'گرم کردن' }, { id: 'strength', label: 'تمرین قدرتی' }, { id: 'stretching', label: 'کشش' },
+        { id: 'soreness-vs-injury', label: 'کوفتگی یا آسیب؟' }, { id: 'red-flags', label: 'کی باید برم دکتر' }, { id: 'returning', label: 'برگشت بعد از وقفه' }] },
+      { id: 'g-common-injuries', title: 'آسیب‌های رایج دویدن', words: ['آسیب های رایج', 'آسیبهای رایج', 'آسیب های شایع', 'آسیبهای شایع', 'آسیب های دویدن', 'آسیبهای دویدن', 'مصدومیت های رایج'], parts: [
+        { id: 'shin-pain', label: 'درد ساق' }, { id: 'knee-front', label: 'درد جلوی زانو' }, { id: 'knee-outer', label: 'درد بیرون زانو' },
+        { id: 'achilles', label: 'آشیل' }, { id: 'heel-pain', label: 'درد کف پا و پاشنه' }, { id: 'bone-stress', label: 'آسیب استرسی استخوان' }] },
+      { id: 'g-strength', title: 'تمرین قدرتی', words: ['تمرین قدرتی', 'تمرینات قدرتی', 'قدرتی', 'بدنسازی برای دونده'], parts: [
+        { id: 'strength', label: 'چرا لازمه' }, { id: 'strength-how', label: 'چه حرکاتی و چطور' }, { id: 'strength-timing', label: 'کِی در هفته' },
+        { id: 'plyometrics', label: 'پرشی (پلایومتریک)' }] },
+      { id: 'g-intensity', title: 'شدت و پیس', words: ['شدت تمرین', 'شدت', 'پیس', 'شدت و پیس', 'زون', 'زون ها', 'زونها'], parts: [
+        { id: 'easy-pace', label: 'پیس آسون' }, { id: 'rpe', label: 'سختی حس‌شده (RPE)' }, { id: 'heart-rate', label: 'ضربان قلب' },
+        { id: 'eighty', label: 'قاعده‌ی ۸۰/۲۰' }, { id: 'vdot', label: 'VDOT' }, { id: 'time-trial', label: 'تایم‌تست' }] },
+      { id: 'g-sessions', title: 'انواع تمرین', words: ['انواع تمرین', 'نوع تمرین', 'انواع جلسه', 'جلسه های تمرینی', 'انواع دویدن'], parts: [
+        { id: 'long-run', label: 'لانگ‌ران' }, { id: 'tempo-interval', label: 'تمپو و اینتروال' }, { id: 'fartlek', label: 'فارتلک' },
+        { id: 'hills', label: 'تپه' }, { id: 'recovery-run', label: 'دویدن ریکاوری' }, { id: 'today-session', label: 'جلسه‌ی امروز' }] },
+      { id: 'g-race', title: 'آمادگی مسابقه', words: ['مسابقه', 'آمادگی مسابقه', 'آماده شدن برای مسابقه', 'روز مسابقه'], parts: [
+        { id: 'goals', label: 'هدف' }, { id: 'early-race', label: 'زوده یا نه؟' }, { id: 'taper', label: 'کم کردن حجم قبل از مسابقه' },
+        { id: 'race-food', label: 'تغذیه‌ی مسابقه' }, { id: 'gels', label: 'خوردن حین مسابقه' }, { id: 'post-race', label: 'بعد از مسابقه' }] },
+      { id: 'g-walking', title: 'پیاده‌روی', words: ['پیاده روی', 'پیادهروی'], parts: [
+        { id: 'walk150', label: 'چقدر در هفته' }, { id: 'walk-steps', label: 'قدم روزانه' }, { id: 'walk-intensity', label: 'شدت' },
+        { id: 'walk-long', label: 'پیاده‌روی بلند' }, { id: 'shoes', label: 'کفش و جوراب' }, { id: 'walk-safe', label: 'با درد مفصل یا سن بالا' },
+        { id: 'walk-to-run', label: 'رفتن به سمت دویدن' }] },
+      { id: 'g-weather', title: 'گرما، سرما و ارتفاع', words: ['آب و هوا', 'شرایط جوی', 'گرما و سرما', 'هوای گرم و سرد'], parts: [
+        { id: 'heat', label: 'دویدن در گرما' }, { id: 'heat-illness', label: 'نشونه‌های گرمازدگی' }, { id: 'cold', label: 'دویدن در سرما' },
+        { id: 'cold-danger', label: 'نشونه‌های سرمازدگی' }, { id: 'altitude', label: 'ارتفاع' }, { id: 'altitude-sickness', label: 'بیماری ارتفاع' }] },
+      { id: 'g-xtrain', title: 'کراس‌تریننگ', words: ['کراس ترینینگ', 'کراس تریننگ', 'کراستریننگ', 'کراسترینینگ', 'تمرین جایگزین'], parts: [
+        { id: 'xtrain', label: 'دوچرخه، شنا و الپتیکال' }, { id: 'pool-running', label: 'دویدن در آب' }, { id: 'xtrain-injury', label: 'تمرین جایگزین با آسیب' }] },
+      { id: 'g-technique', title: 'تکنیک دویدن', words: ['تکنیک دویدن', 'تکنیک', 'فرم دویدن'], parts: [
+        { id: 'running-form', label: 'فرم دویدن' }, { id: 'cadence', label: 'آهنگ گام' }, { id: 'footstrike', label: 'فرود پا' },
+        { id: 'shoes', label: 'کفش' }, { id: 'minimal-shoes', label: 'کفش مینیمال' }] },
+      { id: 'g-weight', title: 'کاهش وزن با دویدن', words: ['کاهش وزن', 'لاغری', 'لاغر شدن', 'وزن کم کردن'], parts: [
+        { id: 'weight-loss', label: 'دویدن و کاهش وزن' }, { id: 'run-calories', label: 'کالری' }, { id: 'weight-stuck', label: 'وقتی وزن کم نمی‌شه' },
+        { id: 'fasted-run', label: 'دویدن ناشتا' }] },
+      { id: 'g-pregnancy', title: 'بارداری و دویدن', words: ['بارداری', 'حاملگی', 'بارداری و دویدن'], parts: [
+        { id: 'pregnancy-running', label: 'دویدن در بارداری' }, { id: 'pregnancy-warning', label: 'نشونه‌های هشدار' }, { id: 'postpartum-running', label: 'بعد از زایمان' }] }
+    ],
     urgentLinks: [{ page: '#health', label: 'ثبت درد و آسیب' }],
     // گفت‌وگوی درد: وقتی کاربر از درد خودش می‌گه، اول مثل معاینه می‌پرسیم کجا، چطور و چند وقته، بعد نشونه‌های هشدار
     intake: {

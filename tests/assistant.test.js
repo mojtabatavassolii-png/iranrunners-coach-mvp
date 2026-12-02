@@ -290,4 +290,33 @@ test('آزمون مجموعه‌ی ۲: صفر نادرست، حداقل ۸۰٪ �
   assert.ok(res.counts.correct / res.n >= 0.8);
 });
 
+test('راهنمای دسته: سؤال کلی فهرست همه‌ی بخش‌ها رو می‌ده؛ سؤال مشخص جواب خودش رو', function () {
+  var ids = {}; KB.entries.forEach(function (e) { ids[e.id] = e; });
+  KB.guides.forEach(function (g) {
+    assert.ok(g.id && g.title && g.words.length && g.parts.length >= 3, g.id);
+    g.parts.forEach(function (p) { assert.ok(ids[p.id] && p.label, g.id + ' ' + p.id); });
+  });
+  [['ریکاوری', 'g-recovery'], ['ریکاوری چیه؟', 'g-recovery'], ['ریکاوری شامل چه چیزهایی میشه؟', 'g-recovery'], ['چطور ریکاوری کنم', 'g-recovery'],
+   ['همه چیز درباره‌ی تغذیه', 'g-nutrition'], ['تمرین قدرتی رو کامل توضیح بده', 'g-strength'], ['پیاده‌روی', 'g-walking']].forEach(function (c) {
+    var r = E.ask(idx, c[0], {});
+    assert.strictEqual(r.kind, 'guide', c[0]); assert.strictEqual(r.id, c[1], c[0]);
+    r.parts.forEach(function (p) { assert.ok(p.text && ids[p.id].answer.indexOf(p.text.replace(/…$/, '')) === 0 || (ids[p.id].answerWalk || '').indexOf(p.text.replace(/…$/, '')) === 0, 'متن بخش از پاسخ تأییدشده: ' + p.id); });
+  });
+  // سؤال مشخص، درد و مدخل منتظر تأیید
+  assert.strictEqual(E.ask(idx, 'ریکاوری ران چیه', {}).id, 'recovery-run');
+  assert.strictEqual(E.ask(idx, 'ماساژ برای ریکاوری خوبه؟', {}).id, 'recovery-methods');
+  assert.notStrictEqual(E.ask(idx, 'آسیب دیدم', {}).kind, 'guide');
+  assert.strictEqual(E.ask(idx, 'زانوم درد میکنه', {}).kind, 'intake');
+  KB.guides.forEach(function (g) { E.byId(idx, g.id, {}).parts.forEach(function (p) { assert.strictEqual(ids[p.id].status, 'ok', p.id); }); });
+  // دسته با بخش احتیاطی، کل پیام رو احتیاطی نشون می‌ده
+  assert.strictEqual(E.ask(idx, 'آسیب های رایج', {}).safety, 'caution');
+});
+
+test('سؤال‌های مرتبط بعد از پاسخ: از همون دسته، بدون تکرار خود مدخل', function () {
+  var r = E.ask(idx, 'ماساژ برای ریکاوری خوبه؟', {});
+  assert.ok(r.related.length >= 1 && r.related.length <= 3);
+  r.related.forEach(function (x) { assert.notStrictEqual(x.id, 'recovery-methods'); assert.ok(KB.guides[0].parts.some(function (p) { return p.id === x.id; })); });
+  assert.deepStrictEqual(E.ask(idx, 'حالم خوب نیست', {}).related || [], []);
+});
+
 console.log(passed + ' تست دستیار گذشت');

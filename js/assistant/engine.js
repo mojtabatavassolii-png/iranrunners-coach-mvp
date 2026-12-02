@@ -172,7 +172,11 @@
     var domain = {};
     entries.forEach(function (x) { Object.keys(x.terms).forEach(function (t) { if (x.terms[t] >= 2) domain[t] = 1; }); });
     (kb.domainWords || []).forEach(function (w) { tokens(w).forEach(function (t) { domain[t] = 1; }); });
-    return { kb: kb, entries: entries, idf: idf, vocab: Object.keys(idf), domain: Object.keys(domain), maxIdf: Math.log(1 + N), opts: opts };
+    // راهنمای هر دسته: عبارت‌های عمومی («ریکاوری چیه؟») به فهرست همه‌ی بخش‌های اون دسته می‌رسن
+    var guides = (kb.guides || []).map(function (g) {
+      return { g: g, words: g.words.map(normalize).sort(function (a, b) { return b.length - a.length; }) };
+    });
+    return { kb: kb, entries: entries, idf: idf, vocab: Object.keys(idf), domain: Object.keys(domain), maxIdf: Math.log(1 + N), opts: opts, guides: guides };
   }
 
   function bestVocab(idx, t) {
@@ -236,6 +240,7 @@
   }
 
   var T_ANSWER = 0.5, T_MARGIN = 0.07, T_SUGGEST = 0.3;
+  var CUR = null; // نمایه‌ی فعلی، برای «سؤال‌های مرتبط»
 
   function visibleEntry(e, ctx) {
     if (e.audience === 'cycle' && !(ctx && ctx.cycle)) return false;
@@ -334,6 +339,7 @@
   // پرسش: نتیجه‌ی ساختاریافته برای رابط کاربری و آزمون
   // kind: answer | pending | suggest | none | ood | urgent | small | empty
   function ask(idx, text, ctx) {
+    CUR = idx;
     var n0 = normalize(text);
     if (!n0) return { kind: 'empty' };
     // ایمنی همیشه اول، حتی وسط سلام و احوال‌پرسی
@@ -385,7 +391,9 @@
     // «به درد می‌خوره» یعنی «مفیده»، نه درد
     var pain = hasAny(n.replace(/(^| )ب(ه )?(چه )?درد(ی|م|ت|ش)? ?(ن?می)?(خوره|خورن|بخوره)/g, ' '), PAIN);
     if (!pain && !inDomain(idx, qt) && !nearPhrase(idx, text)) return { kind: 'ood', answer: kb.texts.ood, suggestions: popular(kb, ctx, []) };
-    // ۳. جست‌وجو
+    // ۳. راهنمای دسته (فقط سؤال کلی و بدون درد)
+    if (!pain) { var gm = guideMatch(idx, n); if (gm) return guideResult(idx, gm, ctx); }
+    // ۴. جست‌وجو
     var qreal = [], qg = trigrams(text), qw = qt.map(function (t, i) {
       var b = bestVocab(idx, t);
       qreal[i] = b.sim >= 0.85; // کلمه‌ی درست و شناخته: شباهت املایی با کلمه‌ی دیگه حساب نمی‌شه («کفشی» ≠ «کششی»)
@@ -422,12 +430,66 @@
     return { kind: 'none', answer: kb.texts.none, suggestions: near.concat(more).slice(0, 3), score: r1 ? round(r1.s) : 0 };
   }
   function round(x) { return Math.round(x * 1000) / 1000; }
+  // ---------- راهنمای دسته ----------
+  // فقط وقتی سؤال «کلی»ه: جز اسم دسته فقط کلمه‌های پرسشی و عمومی داره («ریکاوری شامل چی میشه؟»، «همه چیز درباره‌ی تغذیه»)
+  var GUIDE_FILL = {};
+  ('چیه چی چه چیست چیا یعنی شامل چیزهایی چیزایی چیزها چیز میشه میشود میشن هست است هستن همه همهچیز درباره دربارهی درمورد مورد راجع راجب ' +
+   'به در از با و را رو من برای توضیح بده بدین بدید بگو بگین بگید کامل جامع کلی راهنما راهنمایی چطور چطوری چجوری چگونه انجام بدم بدیم ' +
+   'کنم کنیم کرد داره دارد اطلاعات میخوام میخواستم لطفا یه یک سوال سوالی دارم بیشتر بدونم بدونیم بخونم نکته نکات اصول مهم ' +
+   'اصلا کار کارهای کارای ای ی ها').split(' ').forEach(function (w) { if (w) GUIDE_FILL[normalize(w)] = 1; });
+  function guideMatch(idx, n) {
+    for (var i = 0; i < (idx.guides || []).length; i++) {
+      var G = idx.guides[i], rest = null;
+      for (var j = 0; j < G.words.length; j++) {
+        var re = new RegExp('(^| )' + G.words[j].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?= |$)');
+        if (re.test(n)) { rest = n.replace(re, ' '); break; }
+      }
+      if (rest === null) continue;
+      var left = rest.replace(/[؟?!.،,]/g, ' ').split(/\s+/).filter(function (t) { return t && !GUIDE_FILL[t]; });
+      if (!left.length) return G.g;
+    }
+    return null;
+  }
+  // جمله‌ی اول یک پاسخ تأییدشده (بدون متن تازه)
+  function firstSentence(a) {
+    var m = /^([\s\S]+?[.!؟?])(\s|$)/.exec(a), t = (m ? m[1] : a).trim();
+    if (t.length > 230) { var k = t.lastIndexOf('؛', 230); if (k < 60) k = t.lastIndexOf('،', 230); if (k > 60) t = t.slice(0, k) + '…'; }
+    return t;
+  }
+  function liveEntry(idx, id, ctx) {
+    var x = idx.entries.filter(function (y) { return y.e.id === id; })[0];
+    return x && x.e.status === 'ok' && visibleEntry(x.e, ctx) ? x.e : null;
+  }
+  var RANK = { none: 0, caution: 1, urgent: 2 };
+  function guideResult(idx, g, ctx) {
+    var parts = g.parts.map(function (p) {
+      var e = liveEntry(idx, p.id, ctx);
+      return e ? { id: e.id, label: p.label, q: e.q, text: firstSentence(fill(e, ctx)), safety: e.safety || 'none' } : null;
+    }).filter(Boolean);
+    var safety = parts.reduce(function (m, p) { return RANK[p.safety] > RANK[m] ? p.safety : m; }, 'none');
+    var t = idx.kb.texts.guide || '{title}: {n}';
+    var num = String(parts.length).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+    return { kind: 'guide', id: g.id, answer: t.replace('{title}', g.title).replace('{n}', num),
+      parts: parts, safety: safety === 'urgent' ? 'caution' : safety, links: g.links || [] };
+  }
+  // سؤال‌های مرتبط بعد از هر پاسخ: بخش‌های دیگه‌ی همون راهنما
+  function relatedFor(idx, e, ctx) {
+    var g = (idx.guides || []).filter(function (G) { return G.g.parts.some(function (p) { return p.id === e.id; }); })[0];
+    if (!g) return [];
+    var ps = g.g.parts, i = ps.map(function (p) { return p.id; }).indexOf(e.id), out = [];
+    for (var k = 1; k < ps.length && out.length < 3; k++) {
+      var x = liveEntry(idx, ps[(i + k) % ps.length].id, ctx);
+      if (x && x.id !== e.id) out.push({ id: x.id, q: x.q });
+    }
+    return out;
+  }
   function result(e, s, ctx) {
     if (e.status === 'pending') return { kind: 'pending', id: e.id, entry: e, answer: e.pendingText || '', topic: e.topic, score: s == null ? null : round(s) };
     var nx = (ctx && ctx.walk && e.nextWalk) || e.next || null;
     // منبع نسخه‌ی پیاده‌روی، اگه منبع جدا داره
     var src = (ctx && ctx.walk && e.answerWalk && e.sourcesWalk) || e.sources || null;
-    return { kind: 'answer', id: e.id, entry: e, answer: fill(e, ctx), links: linksFor(e, ctx), next: nx, sources: src, safety: e.safety || 'none', score: s == null ? null : round(s) };
+    return { kind: 'answer', id: e.id, entry: e, answer: fill(e, ctx), links: linksFor(e, ctx), next: nx, sources: src, safety: e.safety || 'none', score: s == null ? null : round(s),
+      related: CUR ? relatedFor(CUR, e, ctx) : [] };
   }
   // ---------- گفت‌وگوی درد ----------
   var INTAKE_ENTRIES = ['pain-general', 'shin-pain', 'knee-front', 'knee-outer', 'achilles', 'heel-pain'];
@@ -514,6 +576,7 @@
     return v ? intake(idx, st, v, ctx) : null;
   }
   function intakeFinal(idx, st, ctx) {
+    CUR = idx;
     var kb = idx.kb, I = kb.intake, reg = opt(kb, null, st.region) || opt(kb, null, 'other');
     var e = kb.entries.filter(function (x) { return x.id === reg.entry; })[0];
     // مدخل منتظر تأیید هیچ‌وقت جای پاسخ محتاطانه‌ی درد رو نمی‌گیره
@@ -534,6 +597,9 @@
 
   // نمایش مستقیم یک مدخل (وقتی کاربر یکی از پیشنهادها رو می‌زنه)
   function byId(idx, id, ctx) {
+    CUR = idx;
+    var gd = (idx.guides || []).filter(function (G) { return G.g.id === id; })[0];
+    if (gd) return guideResult(idx, gd.g, ctx);
     var x = idx.entries.filter(function (y) { return y.e.id === id; })[0];
     return x ? result(x.e, null, ctx) : null;
   }
