@@ -372,6 +372,12 @@ test('سنین بالا: سؤال‌های سن به مدخل منتظر تأی�
   assert.strictEqual(E.ask(idx, 'سنم بالاست پیاده روی کنم', { walk: true }).id, 'walk-safe');
 });
 
+test('سؤال‌های بی‌پاسخ قبلی به پاسخ‌های تأییدشده‌ی موجود می‌رسن', function () {
+  [['دویدن و افسردگی', 'mood-low'], ['دویدن و اضطراب', 'mood-stress'], ['دویدن پشت سر هم دو روز', 'rest-days'], ['چاق شدم با اینکه میدوم', 'weight-stuck']].forEach(function (c) {
+    var r = E.ask(idx, c[0], {}); assert.strictEqual(r.kind, 'answer', c[0]); assert.strictEqual(r.id, c[1], c[0]);
+  });
+});
+
 test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
   var res = EVAL.run(16);
   assert.strictEqual(res.counts.wrong, 0, JSON.stringify(res.rows.filter(function (r) { return r.verdict === 'wrong'; })));
