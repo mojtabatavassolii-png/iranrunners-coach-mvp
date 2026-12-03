@@ -347,4 +347,14 @@ test('افت قند: گزارش خود کاربر هشدار جدی می‌گی�
   assert.strictEqual(r.kind, 'pending'); assert.strictEqual(r.id, 'diabetes');
 });
 
+test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
+  var res = EVAL.run(16);
+  assert.strictEqual(res.counts.wrong, 0, JSON.stringify(res.rows.filter(function (r) { return r.verdict === 'wrong'; })));
+  assert.ok(res.counts.correct / res.n >= 0.9, res.counts.correct + '/' + res.n);
+  ['سرم گیج رفت وسط پیاده روی', 'چشمام سیاهی رفت'].forEach(function (q) { assert.strictEqual(E.ask(idx, q, { walk: true }).kind, 'urgent', q); });
+  // درد با جای مشخص: اول سؤال‌های معاینه، حتی وقتی مدخل پیاده‌روی با درد مفصل نزدیکه
+  assert.strictEqual(E.ask(idx, 'زانوم موقع پیاده روی درد میکنه', { walk: true }).kind, 'intake');
+  assert.strictEqual(E.ask(idx, 'پهلوم میگیره موقع دویدن', {}).id, 'side-stitch');
+});
+
 console.log(passed + ' تست دستیار گذشت');

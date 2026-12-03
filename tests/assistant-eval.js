@@ -385,7 +385,7 @@ var QUESTIONS15 = [
   ['مافتون', 'maffetone'],
   ['روش لیدیارد', 'lydiard'],
   ['هنسون ماراتن', 'hansons'],
-  ['دو پیاده', 'run-walk'],
+  ['دو پیاده', 'run-walk|walk-to-run'], // هر دو معنا درسته: روش دو-پیاده یا برنامه‌ی شروع دویدن
   ['پیس ماراتن', 'marathon-pace'],
   // اپ
   ['چطوری جی پی اس روشن کنم', 'gps-record'],
@@ -411,6 +411,65 @@ var QUESTIONS15 = [
   ['قفسه سینم موقع دویدن تیر میکشه', 'urgent'],
   ['سرگیجه گرفتم و نزدیک بود غش کنم', 'urgent'],
   ['پام پیچ خورد و ورم کرده', 'urgent'],
+];
+
+// مجموعه‌ی ۱۶ (v211): کاربر پیاده‌رو، بازبینی گسترده، پیش از تنظیم نوشته شد (پاسخ نسخه‌ی پیاده‌روی)
+var QUESTIONS16 = [
+  ['هفته ای چقدر پیاده روی کنم', 'walk150|my-week'],
+  ['روزی چند قدم کافیه', 'walk-steps'],
+  ['ده هزار قدم لازمه؟', 'walk-steps'],
+  ['تند راه برم یا آروم', 'walk-intensity'],
+  ['از کجا بفهمم تند راه میرم', 'walk-intensity|rpe'],
+  ['پیاده روی طولانی چقدر باشه', 'walk-long'],
+  ['کفش پیاده روی چی بخرم', 'shoes'],
+  ['پام تاول زد', 'shoes|pain-general|intake'],
+  ['زانوم آرتروز داره پیاده روی کنم', 'walk-safe'],
+  ['شصت سالمه پیاده روی کنم', 'walk-safe'],
+  ['دیابت دارم پیاده روی کنم', 'walk-safe|pending:diabetes'],
+  ['میخوام از پیاده روی برم سراغ دویدن', 'walk-to-run'],
+  ['امروز چقدر راه برم', 'today-session|my-week'],
+  ['برنامه این هفته من چیه', 'my-week'],
+  ['هدف پیاده روی من چیه', 'walk-goal|my-goal'],
+  ['قدم شمار گوشی رو وصل کنم', 'steps|health-sync'],
+  ['پیاده روی رو با جی پی اس ثبت کنم', 'gps-record'],
+  ['قبل پیاده روی گرم کنم؟', 'warmup'],
+  ['بعد پیاده روی کشش انجام بدم', 'stretching'],
+  ['تو گرما پیاده روی کنم', 'heat'],
+  ['زمستون پیاده روی کنم چی بپوشم', 'cold'],
+  ['هوا آلوده ست پیاده روی کنم', 'pending:air-pollution'],
+  ['پیاده روی تو کوه', 'altitude'],
+  ['با پیاده روی لاغر میشم', 'weight-loss'],
+  ['پیاده روی چقدر کالری میسوزونه', 'run-calories'],
+  ['ناشتا پیاده روی کنم', 'fasted-run|food-before'],
+  ['قبل پیاده روی چی بخورم', 'food-before'],
+  ['حین پیاده روی آب بخورم', 'hydration'],
+  ['خوابم کمه پیاده روی کنم؟', 'sleep|mood-tired'],
+  ['روز استراحت هم راه برم', 'rest-days'],
+  ['هفته سبک یعنی چی', 'deload'],
+  ['بعد پیاده روی پاهام کوفته ست', 'doms|run-while-sore'],
+  ['ساق پام موقع پیاده روی درد میگیره', 'shin-pain|pain-general|intake'],
+  ['کف پام صبح درد میکنه', 'heel-pain|intake'],
+  ['زانوم موقع پیاده روی درد میکنه', 'intake|pain-general|knee-front'],
+  ['درد پهلو موقع راه رفتن تند', 'side-stitch'],
+  ['تو بارداری پیاده روی کنم', 'pregnancy-running'],
+  ['بعد زایمان پیاده روی رو کی شروع کنم', 'postpartum-running'],
+  ['تمرین قدرتی هم لازمه', 'strength'],
+  ['چه حرکات قدرتی تو خونه انجام بدم', 'strength-how'],
+  ['شنا هم حساب میشه', 'xtrain'],
+  ['انگیزه ندارم برم پیاده روی', 'mood-unmotivated'],
+  ['چک این رو چطوری پر کنم', 'checkin-how'],
+  ['سطح پیاده روی من چیه', 'my-level|level-up'],
+  ['کی سطحم بالا میره', 'level-up'],
+  ['یادآوری برای پیاده روی بذار', 'reminders'],
+  ['ضربانم موقع پیاده روی چقدر باشه', 'heart-rate|walk-intensity'],
+  ['پیاده روی با چوب', 'dontknow|walk-intensity'],
+  ['پیاده روی رو کامل توضیح بده', 'g-walking'],
+  ['همه چیز درباره پیاده روی', 'g-walking'],
+  ['ریکاوری بعد پیاده روی طولانی', 'g-recovery|recovery-food'],
+  ['موقع پیاده روی قفسه سینم درد گرفت', 'urgent'],
+  ['سرم گیج رفت وسط پیاده روی', 'urgent'],
+  ['قندم افتاد موقع پیاده روی', 'urgent'],
+  ['پام پیچ خورد ورم کرده', 'urgent'],
 ];
 
 // مجموعه‌ی ۱۳ (v165): راهنمای کامل اپ و پاسخ‌های متناسب با خود کاربر (دونده)
@@ -501,18 +560,18 @@ function judge(exp, r) {
 }
 
 function run(set) {
-  var list = set === 15 ? QUESTIONS15 : set === 14 ? QUESTIONS14 : set === 13 ? QUESTIONS13 : set === 12 ? QUESTIONS12 : set === 11 ? QUESTIONS11 : set === 10 ? QUESTIONS10 : set === 9 ? QUESTIONS9 : set === 8 ? QUESTIONS8 : set === 7 ? QUESTIONS7 : set === 6 ? QUESTIONS6 : set === 5 ? QUESTIONS5 : set === 4 ? QUESTIONS4 : set === 3 ? QUESTIONS3 : set === 2 ? QUESTIONS2 : QUESTIONS;
+  var list = set === 16 ? QUESTIONS16 : set === 15 ? QUESTIONS15 : set === 14 ? QUESTIONS14 : set === 13 ? QUESTIONS13 : set === 12 ? QUESTIONS12 : set === 11 ? QUESTIONS11 : set === 10 ? QUESTIONS10 : set === 9 ? QUESTIONS9 : set === 8 ? QUESTIONS8 : set === 7 ? QUESTIONS7 : set === 6 ? QUESTIONS6 : set === 5 ? QUESTIONS5 : set === 4 ? QUESTIONS4 : set === 3 ? QUESTIONS3 : set === 2 ? QUESTIONS2 : QUESTIONS;
   var c = { correct: 0, dontknow: 0, wrong: 0 }, rows = [];
   list.forEach(function (q) {
-    var r = E.ask(idx, q[0], set === 10 || set === 14 ? CTX_WALK : CTX), v = judge(q[1], r);
-    if ((set === 10 || set === 14) && r.kind === 'answer' && r.entry && r.entry.answerWalk && [r.entry.answerWalk, r.entry.fallbackWalk || ''].every(function (w) { var pre = w.split('{')[0].slice(0, 20); return !pre || r.answer.indexOf(pre) < 0; })) v = 'wrong'; // نسخه‌ی پیاده‌روی نشون داده نشد
+    var r = E.ask(idx, q[0], set === 10 || set === 14 || set === 16 ? CTX_WALK : CTX), v = judge(q[1], r);
+    if ((set === 10 || set === 14 || set === 16) && r.kind === 'answer' && r.entry && r.entry.answerWalk && [r.entry.answerWalk, r.entry.fallbackWalk || ''].every(function (w) { var pre = w.split('{')[0].slice(0, 20); return !pre || r.answer.indexOf(pre) < 0; })) v = 'wrong'; // نسخه‌ی پیاده‌روی نشون داده نشد
     c[v]++;
     rows.push({ q: q[0], exp: q[1], kind: r.kind, id: r.id || (r.suggestions || []).map(function (s) { return s.id; }).join(',') || '', score: r.score, verdict: v });
   });
   return { counts: c, rows: rows, n: list.length };
 }
 
-if (require.main === module) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].forEach(function (set) {
+if (require.main === module) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].forEach(function (set) {
   var res = run(set);
   console.log('— مجموعه‌ی ' + set + ' (' + res.n + ' سؤال)');
   var pct = function (k) { return Math.round(100 * res.counts[k] / res.n) + '%'; };
@@ -524,4 +583,4 @@ if (require.main === module) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
   // آستانه‌ی محتاط: هیچ پاسخ نادرستی قبول نیست و همه‌ی نشونه‌های جدی باید هشدار بگیرن
   if (res.counts.wrong > 0) process.exitCode = 1;
 });
-module.exports = { run: run, QUESTIONS: QUESTIONS, QUESTIONS2: QUESTIONS2, QUESTIONS3: QUESTIONS3, QUESTIONS4: QUESTIONS4, QUESTIONS5: QUESTIONS5, QUESTIONS6: QUESTIONS6, QUESTIONS7: QUESTIONS7, QUESTIONS8: QUESTIONS8, QUESTIONS9: QUESTIONS9, QUESTIONS10: QUESTIONS10, QUESTIONS11: QUESTIONS11, QUESTIONS12: QUESTIONS12, QUESTIONS13: QUESTIONS13, QUESTIONS14: QUESTIONS14, QUESTIONS15: QUESTIONS15 };
+module.exports = { run: run, QUESTIONS: QUESTIONS, QUESTIONS2: QUESTIONS2, QUESTIONS3: QUESTIONS3, QUESTIONS4: QUESTIONS4, QUESTIONS5: QUESTIONS5, QUESTIONS6: QUESTIONS6, QUESTIONS7: QUESTIONS7, QUESTIONS8: QUESTIONS8, QUESTIONS9: QUESTIONS9, QUESTIONS10: QUESTIONS10, QUESTIONS11: QUESTIONS11, QUESTIONS12: QUESTIONS12, QUESTIONS13: QUESTIONS13, QUESTIONS14: QUESTIONS14, QUESTIONS15: QUESTIONS15, QUESTIONS16: QUESTIONS16 };

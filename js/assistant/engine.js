@@ -118,7 +118,7 @@
     'نمیتونم وزن', 'وزنم رو', 'نمیتونم راه', 'راه نمیتونم', 'لنگ', 'قفل شد', 'قفل میشه',
     'بی حس', 'بیحس', 'سر شده', 'گز گز',
     'قفسه سین', 'قفسه ی سین', 'درد سینه', 'سینه درد', 'سینم درد', 'تنگی نفس', 'نفسم بالا نمیاد', 'نفس کم میارم شدید',
-    'غش', 'بیهوش', 'از هوش', 'سرگیجه',
+    'غش', 'بیهوش', 'از هوش', 'سرگیجه', 'سرم گیج رفت', 'سرم گیج میره', 'سرم گیج میرفت', 'گیج رفتم', 'چشمام سیاهی رفت', 'چشمم سیاهی رفت',
     'درد نقطه ای', 'روی استخوان', 'شکستگی',
     'صدای تق', 'تق صدا', 'پارگی', 'یهو تیر کشید',
     'گرمازدگی', 'گرمازده', 'گرما زده', 'گرما زدگی', 'از حال رفت',
@@ -420,7 +420,8 @@
       var safe = ranked.filter(function (r) { return r.x.e.safety && r.x.e.safety !== 'none' && r.x.e.status !== 'pending'; });
       var top = safe[0] && safe[0].anchor && safe[0].s >= T_ANSWER && (!safe[1] || safe[0].s - safe[1].s >= T_MARGIN) ? safe[0].x.e : kb.entries.filter(function (e) { return e.id === kb.painEntry; })[0];
       // کاربر از درد خودش می‌گه: اول سؤال‌های معاینه (کجا، چطور، چند وقته، نشونه‌های هشدار)
-      if (kb.intake && !(ctx && ctx.noIntake) && INTAKE_ENTRIES.indexOf(top.id) >= 0 && personalPain(n)) return intakeStart(idx, n, ctx);
+      // (حتی اگه مدخل دیگه‌ای مثل «پیاده‌روی با درد مفصل» بالا اومده باشه، وقتی جای درد مشخصه)
+      if (kb.intake && !(ctx && ctx.noIntake) && (INTAKE_ENTRIES.indexOf(top.id) >= 0 || (detectRegion(n) && detectRegion(n) !== 'other')) && personalPain(n)) return intakeStart(idx, n, ctx);
       return result(top, safe[0] && safe[0].x.e === top ? safe[0].s : null, ctx);
     }
     if (ctx && ctx.debug) ctx.debug.ranked = ranked.slice(0, 5).map(function (r) { return [r.x.e.id, round(r.s), r.anchor]; }); // فقط برای آزمون
