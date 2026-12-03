@@ -39,7 +39,7 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
 });
 
 test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل تازه‌ی بالینی و محیطی منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
-  assert.strictEqual(KB.entries.length, 152);
+  assert.strictEqual(KB.entries.length, 153);
   var ids = {};
   KB.entries.forEach(function (e) {
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'music', 'osteoporosis', 'overweight-start', 'ramadan', 'running-knee-oa', 'smoking', 'street-safety', 'supplements', 'surfaces', 'time-of-day']);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'foot-gear', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'music', 'osteoporosis', 'overweight-start', 'ramadan', 'running-knee-oa', 'smoking', 'street-safety', 'supplements', 'surfaces', 'time-of-day']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 
@@ -415,6 +415,12 @@ test('ایمنی خیابان: شب و هندزفری به مدخل منتظر �
 test('موسیقی: به مدخل منتظر تأیید؛ هندزفری همچنان ایمنی خیابان', function () {
   ['موسیقی موقع دویدن انگیزه میده', 'موسیقی گوش بدم موقع دویدن', 'آهنگ برای دویدن'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'music', q); assert.strictEqual(r.kind, 'pending', q); });
   assert.strictEqual(E.ask(idx, 'دویدن با هندزفری خطر داره', {}).id, 'street-safety');
+});
+
+test('شکل پا و تجهیزات: به مدخل منتظر تأیید؛ درد جلوی زانو و کفش همون مدخل‌های خودشون', function () {
+  ['پای صاف دارم بدوم', 'کفی طبی', 'کینزیو تیپ', 'ناخن پام سیاه شده'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'foot-gear', q); assert.strictEqual(r.kind, 'pending', q); });
+  assert.strictEqual(E.ask(idx, 'درد جلوی زانو', {}).id, 'knee-front');
+  assert.strictEqual(E.ask(idx, 'چه کفشی بخرم', {}).id, 'shoes');
 });
 
 test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
