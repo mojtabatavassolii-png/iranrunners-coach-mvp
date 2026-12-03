@@ -39,7 +39,7 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
 });
 
 test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل تازه‌ی بالینی و محیطی منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
-  assert.strictEqual(KB.entries.length, 153);
+  assert.strictEqual(KB.entries.length, 154);
   var ids = {};
   KB.entries.forEach(function (e) {
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'foot-gear', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'music', 'osteoporosis', 'overweight-start', 'ramadan', 'running-knee-oa', 'smoking', 'street-safety', 'supplements', 'surfaces', 'time-of-day']);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'foot-gear', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'music', 'osteoporosis', 'overweight-start', 'ramadan', 'running-knee-oa', 'runner-gi', 'smoking', 'street-safety', 'supplements', 'surfaces', 'time-of-day']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 
@@ -421,6 +421,14 @@ test('شکل پا و تجهیزات: به مدخل منتظر تأیید؛ در�
   ['پای صاف دارم بدوم', 'کفی طبی', 'کینزیو تیپ', 'ناخن پام سیاه شده'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'foot-gear', q); assert.strictEqual(r.kind, 'pending', q); });
   assert.strictEqual(E.ask(idx, 'درد جلوی زانو', {}).id, 'knee-front');
   assert.strictEqual(E.ask(idx, 'چه کفشی بخرم', {}).id, 'shoes');
+});
+
+test('گوارش دونده: به مدخل منتظر تأیید (به‌جز سؤال‌های «درد»)؛ گرفتگی عضله و پهلودرد همون مدخل‌های خودشون', function () {
+  ['اسهال دونده', 'تهوع بعد دویدن', 'قبل دویدن دستشویی برم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'runner-gi', q); assert.strictEqual(r.kind, 'pending', q); });
+  // «درد» یا «گرفتگی» مسیر محتاطانه‌ی درد رو می‌گیره و مدخل منتظر تأیید جاش رو نمی‌گیره (رفتار ایمنی موتور)
+  ['دل درد موقع دویدن', 'گرفتگی معده'].forEach(function (q) { assert.notStrictEqual(E.ask(idx, q, {}).kind, 'pending', q); });
+  assert.strictEqual(E.ask(idx, 'حین دویدن عضله ام گرفت', {}).id, 'cramp');
+  assert.strictEqual(E.ask(idx, 'حین دویدن پهلوم درد میگیره', {}).id, 'side-stitch');
 });
 
 test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
