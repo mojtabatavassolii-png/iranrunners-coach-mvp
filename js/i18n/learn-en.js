@@ -163,7 +163,7 @@
       },
       warmup: {
         title: 'The science of warming up',
-        summary: 'Why the warm-up should match the session, dynamic drills versus static stretching, and why static stretching belongs after training.',
+        summary: 'Why the warm-up should match the session, dynamic drills versus static stretching, and when and how long to hold static stretches.',
         body:
           '<h2>What a warm-up does</h2>' +
           '<ul><li><b>Raises muscle temperature:</b> warm muscle contracts faster and more forcefully, and nerve signals travel faster.</li>' +
@@ -179,13 +179,14 @@
           '<h2>Dynamic versus static</h2>' +
           '<p><b>Dynamic drills:</b> controlled movement through a range of motion, close to running itself: leg swings, walking lunges, hip circles, high knees, skips, butt kicks. They warm the muscle and prepare it to move.</p>' +
           '<p><b>Static stretching:</b> holding a stretch still for 20–60 seconds or longer.</p>' +
-          '<h2>Why static stretching after training?</h2>' +
-          '<ul><li>Reviews show that long static stretches (around 60 seconds or more per muscle) right before activity can temporarily reduce strength and power slightly. Holds under 30 seconds have very little effect, but they don\'t help your running either.</li>' +
+          '<h2>Static stretching: before or after training?</h2>' +
+          '<ul><li>Reviews show that long static stretches (around 60 seconds or more per muscle) right before activity can temporarily reduce strength and power slightly. Holds under 60 seconds have very little effect, and in a 2025 meta-analysis stretching neither improved nor worsened running economy.</li>' +
+          '<li>If you like to stretch before running, keep static holds short (under 60 seconds per muscle) and follow them with dynamic drills; that way they have no meaningful effect on performance.</li>' +
           '<li>Static stretching before running doesn\'t reliably prevent injury. In a large meta-analysis, stretching showed no protective effect, while <b>strength training</b> markedly reduced injury risk.</li>' +
           '<li>After training, when the muscle is warm, static stretching is better suited to flexibility and relaxation. It\'s optional.</li></ul>' +
           '<h2>Cooling down</h2>' +
           '<p>5–15 minutes of easy running or walking brings your heart rate and breathing down gradually. The evidence that a cool-down prevents next-day soreness is weak, but easing back to normal feels better and is a good time for light stretching.</p>' +
-          '<p class="learn-src"><b>Sources:</b> Bishop (2003), <i>Sports Med</i>; Kay &amp; Blazevich (2012), <i>Med Sci Sports Exerc</i>; Behm et al. (2016), <i>Appl Physiol Nutr Metab</i>; Lauersen et al. (2014), <i>Br J Sports Med</i>; Van Hooren &amp; Peake (2018), <i>Sports Med</i>.</p>'
+          '<p class="learn-src"><b>Sources:</b> Bishop (2003), <i>Sports Med</i>; Kay &amp; Blazevich (2012), <i>Med Sci Sports Exerc</i>; Behm et al. (2016), <i>Appl Physiol Nutr Metab</i>; Warneke et al. (2025), <i>Sports Med Open</i>; Lauersen et al. (2014), <i>Br J Sports Med</i>; Van Hooren &amp; Peake (2018), <i>Sports Med</i>.</p>'
       },
       cycle: {
         title: 'The menstrual cycle and training',
