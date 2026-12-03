@@ -333,4 +333,10 @@ test('گمراه نشدن کاربر: عبارت‌های دیگه‌ی یک د�
   assert.strictEqual(E.ask(idx, 'پروتئین روزانه چقدر', { prev: 'rest-days' }).id, 'protein');
 });
 
+test('آزمون مجموعه‌ی ۱۵ (بازبینی گسترده): صفر نادرست، حداقل ۹۰٪ درست', function () {
+  var res = EVAL.run(15);
+  assert.strictEqual(res.counts.wrong, 0, JSON.stringify(res.rows.filter(function (r) { return r.verdict === 'wrong'; })));
+  assert.ok(res.counts.correct / res.n >= 0.9, res.counts.correct + '/' + res.n);
+});
+
 console.log(passed + ' تست دستیار گذشت');

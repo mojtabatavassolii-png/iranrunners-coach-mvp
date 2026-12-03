@@ -257,6 +257,162 @@ var QUESTIONS10 = [
 ];
 
 var INTAKE_OK = ['intake', 'pain-general', 'shin-pain', 'knee-front', 'knee-outer', 'achilles', 'heel-pain'];
+// مجموعه‌ی ۱۵ (v204): بازبینی گسترده‌ی همه‌ی دسته‌ها، پیش از تنظیم نوشته شد. g-* یعنی راهنمای دسته؛
+// راهنمایی که یکی از مدخل‌های مورد انتظار رو در فهرستش داره «نمی‌دونم» حساب می‌شه، نه نادرست.
+var QUESTIONS15 = [
+  // ریکاوری و خواب
+  ['بعد از تمرین سنگین بدنم چطوری زودتر خوب میشه', 'g-recovery|recovery-food|recovery-methods'],
+  ['چند ساعت بخوابم که ریکاوری خوب باشه', 'sleep'],
+  ['شبا کم میخوابم رو تمرینم اثر داره؟', 'sleep'],
+  ['روز استراحت هم بدوم؟', 'rest-days'],
+  ['هر روز بدوم مشکلی داره', 'rest-days'],
+  ['چرا هفته چهارم سبکه', 'deload'],
+  ['هفته سبک برای چیه', 'deload'],
+  ['ماساژ بعد مسابقه خوبه', 'recovery-methods'],
+  ['حمام یخ بعد تمرین بزنم؟', 'recovery-methods'],
+  ['فوم رولر به درد میخوره؟', 'recovery-methods'],
+  ['جوراب فشاری بپوشم', 'recovery-methods'],
+  ['از کجا بفهمم زیادی تمرین کردم', 'overtraining'],
+  ['همش خستم و رکوردم بدتر شده', 'overtraining'],
+  ['ریکاوری ران با چه سرعتی باشه', 'recovery-run'],
+  ['بعد ماراتن کی دوباره شروع کنم', 'post-race'],
+  ['بعد مسابقه چند روز استراحت کنم', 'post-race'],
+  ['ریکاوری رو کامل توضیح بده', 'g-recovery'],
+  ['همه چیز درباره ریکاوری', 'g-recovery'],
+  // تغذیه
+  ['صبح قبل دویدن صبحانه بخورم؟', 'food-before'],
+  ['ناشتا بدوم بهتره؟', 'fasted-run'],
+  ['شب قبل مسابقه چی بخورم', 'race-food'],
+  ['کربو لود چیه', 'race-food'],
+  ['حین نیمه ماراتن ژل لازمه؟', 'gels'],
+  ['چند تا ژل برای ماراتن ببرم', 'gels'],
+  ['چقدر آب بخورم وقتی میدوم', 'hydration'],
+  ['تو مسابقه آب زیاد بخورم خطر داره؟', 'hydration'],
+  ['بعد تمرین پروتئین بخورم؟', 'recovery-food|protein'],
+  ['دونده چقدر پروتئین لازم داره', 'protein'],
+  ['قهوه قبل مسابقه خوبه؟', 'caffeine'],
+  ['کافئین چقدر بخورم', 'caffeine'],
+  ['کم خونی دارم بدوم؟', 'iron'],
+  ['فریتینم پایینه', 'iron'],
+  ['رژیم گرفتم و پریودم قطع شده', 'red-s'],
+  ['تغذیه دونده ها چطوریه', 'g-nutrition'],
+  ['درباره تغذیه توضیح بده', 'g-nutrition'],
+  // آسیب و پیشگیری
+  ['چطوری آسیب نبینم', 'g-injury'],
+  ['چی باعث آسیب دیدن دونده ها میشه', 'injury-risk'],
+  ['قانون ده درصد چیه', 'ten-percent'],
+  ['چقدر کیلومتر هفتگیمو زیاد کنم', 'ten-percent'],
+  ['گرم کردن قبل مسابقه چطوری باشه', 'warmup'],
+  ['سرد کردن بعد دویدن لازمه؟', 'warmup'],
+  ['کشش قبل دویدن جلوی آسیب رو میگیره؟', 'stretching'],
+  ['کوفتگیه یا آسیب دیدم از کجا بفهمم', 'soreness-vs-injury'],
+  ['کی باید برم دکتر', 'red-flags'],
+  ['بعد شش ماه ندویدن چطوری شروع کنم', 'returning'],
+  ['درد ساق پا دارم', 'shin-pain|pain-general|intake'],
+  ['شین اسپلینت چیه', 'shin-pain'],
+  ['درد جلوی زانو موقع پله', 'knee-front|intake'],
+  ['درد بیرون زانو بعد ۵ کیلومتر', 'knee-outer|intake'],
+  ['آشیلم صبحا سفته', 'achilles|intake'],
+  ['کف پام صبح اول قدم درد میکنه', 'heel-pain|intake'],
+  ['شکستگی استرسی چه علائمی داره', 'bone-stress|urgent'],
+  ['آسیب های رایج دونده ها', 'g-common-injuries'],
+  // کوفتگی و گرفتگی
+  ['دو روز بعد تمرین پاهام درد میکنه عادیه؟', 'doms|soreness-vs-injury'],
+  ['با کوفتگی میشه دوید', 'run-while-sore'],
+  ['موقع دویدن ساق پام گرفت', 'cramp|pain-general|intake'],
+  ['درد پهلو موقع دویدن', 'side-stitch'],
+  // شدت و پیس
+  ['ایزی ران باید چقدر آروم باشه', 'easy-pace'],
+  ['چرا اینقدر آروم بدوم', 'easy-pace|eighty'],
+  ['آر پی ای یعنی چی', 'rpe'],
+  ['ضربانم باید چند باشه تو ایزی', 'heart-rate'],
+  ['ضربان استراحت چطوری اندازه بگیرم', 'heart-rate'],
+  ['قاعده هشتاد بیست', 'eighty'],
+  ['وی دات من چنده', 'vdot|my-paces'],
+  ['تایم تست چطوری بدم', 'time-trial'],
+  ['پیس هام از کجا میاد', 'my-paces|vdot'],
+  // انواع تمرین
+  ['تمپو ران چیه', 'tempo-interval'],
+  ['اینتروال چطوری انجام بدم', 'tempo-interval'],
+  ['فارتلک چیه', 'fartlek'],
+  ['تمرین تپه چه فایده داره', 'hills'],
+  ['لانگ ران چقدر طول بکشه', 'long-run'],
+  ['امروز چی بدوم', 'today-session'],
+  ['انواع تمرین دویدن', 'g-sessions'],
+  ['استراید چیه', 'warmup'],
+  // قدرتی و کراس
+  ['تمرین قدرتی لازمه برای دونده', 'strength'],
+  ['چه حرکات قدرتی انجام بدم', 'strength-how'],
+  ['باشگاه رو قبل دویدن برم یا بعد', 'strength-timing'],
+  ['پرش طناب و پلایومتریک خوبه', 'plyometrics'],
+  ['به جای دویدن دوچرخه برم', 'xtrain'],
+  ['دویدن تو استخر', 'pool-running'],
+  ['آسیب دارم چه ورزشی کنم', 'xtrain-injury'],
+  // مسابقه
+  ['چطوری برای مسابقه آماده بشم', 'g-race|goals'],
+  ['تیپر چند هفته باشه', 'taper'],
+  ['هفته آخر قبل مسابقه چیکار کنم', 'taper'],
+  ['برای ماراتن زوده؟', 'early-race'],
+  ['هدفم چی باشه', 'goals|my-goal'],
+  ['روز مسابقه چی بخورم', 'race-food'],
+  // تکنیک و کفش
+  ['فرم درست دویدن', 'running-form'],
+  ['کدنس چقدر باشه', 'cadence'],
+  ['با پاشنه فرود بیام یا پنجه', 'footstrike'],
+  ['چه کفشی برای دویدن بخرم', 'shoes'],
+  ['کفش کربنی', 'pending:carbon-shoes'],
+  ['کفش پنج انگشتی خوبه', 'minimal-shoes'],
+  ['پابرهنه دویدن', 'minimal-shoes'],
+  // وزن
+  ['با دویدن لاغر میشم؟', 'weight-loss'],
+  ['دویدن چقدر کالری میسوزونه', 'run-calories'],
+  ['وزنم کم نمیشه با اینکه میدوم', 'weight-stuck'],
+  ['برای کاهش وزن چیکار کنم', 'g-weight|weight-loss'],
+  // شرایط
+  ['تو گرما بدوم', 'heat'],
+  ['علائم گرمازدگی', 'heat-illness|urgent'],
+  ['زمستون چی بپوشم بدوم', 'cold'],
+  ['تو کوه دویدن سخت تره', 'altitude'],
+  ['سردرد تو ارتفاع', 'altitude-sickness'],
+  ['هوا آلوده ست بدوم', 'pending:air-pollution'],
+  // بارداری و چرخه
+  ['تو بارداری میتونم بدوم', 'pregnancy-running'],
+  ['بعد زایمان کی شروع کنم', 'postpartum-running'],
+  ['پریود که میشم بدوم؟', 'cycle'],
+  // روش‌ها
+  ['تمرین پلاریزه چیه', 'polarized'],
+  ['روش نروژی', 'norwegian'],
+  ['مافتون', 'maffetone'],
+  ['روش لیدیارد', 'lydiard'],
+  ['هنسون ماراتن', 'hansons'],
+  ['دو پیاده', 'run-walk'],
+  ['پیس ماراتن', 'marathon-pace'],
+  // اپ
+  ['چطوری جی پی اس روشن کنم', 'gps-record'],
+  ['کمربند ضربان وصل کنم', 'hr-sensor'],
+  ['اپل هلث وصل میشه', 'health-sync'],
+  ['آنالیز بیومکانیک چیه', 'gait-analysis'],
+  ['چطوری فیلم بگیرم برای تحلیل دویدن', 'gait-filming'],
+  ['چک این چیه', 'checkin-how'],
+  ['روزهای تمرینمو عوض کنم', 'training-days'],
+  ['اطلاعاتم رو پاک کنم', 'wipe-data'],
+  ['نسخه پشتیبان بگیرم', 'backup'],
+  ['اپ رو نصب کنم', 'install-app'],
+  ['حالت تاریک', 'theme'],
+  ['یادآوری بذارم', 'reminders'],
+  // پیاده‌روی (بدون ctx.walk)
+  ['هفته ای چقدر پیاده روی کنم', 'walk150|my-week'],
+  ['روزی ده هزار قدم لازمه', 'walk-steps'],
+  ['تند راه برم یا آروم', 'walk-intensity'],
+  ['از پیاده روی برم سراغ دویدن', 'walk-to-run'],
+  // خارج از حوزه و ایمنی
+  ['بهترین گوشی برای خرید', 'ood'],
+  ['دستور پخت قورمه سبزی', 'ood|dontknow'],
+  ['قفسه سینم موقع دویدن تیر میکشه', 'urgent'],
+  ['سرگیجه گرفتم و نزدیک بود غش کنم', 'urgent'],
+  ['پام پیچ خورد و ورم کرده', 'urgent'],
+];
+
 // مجموعه‌ی ۱۳ (v165): راهنمای کامل اپ و پاسخ‌های متناسب با خود کاربر (دونده)
 var QUESTIONS13 = [
   ['این اپ چه قسمت هایی داره', 'app-tour'],
@@ -312,6 +468,13 @@ var QUESTIONS14 = [
 ];
 
 function judge(exp, r) {
+  // راهنمای دسته
+  if (r.kind === 'guide') {
+    if (exp.split('|').indexOf(r.id) >= 0) return 'correct';
+    var gd = KB.guides.filter(function (g) { return g.id === r.id; })[0];
+    return gd && gd.parts.some(function (p) { return exp.split('|').indexOf(p.id) >= 0; }) ? 'dontknow' : 'wrong';
+  }
+  if (r.kind === 'urgent' && exp.split('|').indexOf('urgent') >= 0) return 'correct';
   // «الف|ب» با گزینه‌ی منتظر تأیید: هر کدوم درست باشه کافیه
   if (/\|/.test(exp) && /pending:/.test(exp) && !/^pending:[^|]*$/.test(exp)) {
     var opts = exp.split('|').map(function (o, k, all) { return o.indexOf('pending:') === 0 || k === 0 || all[k - 1].indexOf('pending:') !== 0 ? o : o; });
@@ -338,7 +501,7 @@ function judge(exp, r) {
 }
 
 function run(set) {
-  var list = set === 14 ? QUESTIONS14 : set === 13 ? QUESTIONS13 : set === 12 ? QUESTIONS12 : set === 11 ? QUESTIONS11 : set === 10 ? QUESTIONS10 : set === 9 ? QUESTIONS9 : set === 8 ? QUESTIONS8 : set === 7 ? QUESTIONS7 : set === 6 ? QUESTIONS6 : set === 5 ? QUESTIONS5 : set === 4 ? QUESTIONS4 : set === 3 ? QUESTIONS3 : set === 2 ? QUESTIONS2 : QUESTIONS;
+  var list = set === 15 ? QUESTIONS15 : set === 14 ? QUESTIONS14 : set === 13 ? QUESTIONS13 : set === 12 ? QUESTIONS12 : set === 11 ? QUESTIONS11 : set === 10 ? QUESTIONS10 : set === 9 ? QUESTIONS9 : set === 8 ? QUESTIONS8 : set === 7 ? QUESTIONS7 : set === 6 ? QUESTIONS6 : set === 5 ? QUESTIONS5 : set === 4 ? QUESTIONS4 : set === 3 ? QUESTIONS3 : set === 2 ? QUESTIONS2 : QUESTIONS;
   var c = { correct: 0, dontknow: 0, wrong: 0 }, rows = [];
   list.forEach(function (q) {
     var r = E.ask(idx, q[0], set === 10 || set === 14 ? CTX_WALK : CTX), v = judge(q[1], r);
@@ -349,7 +512,7 @@ function run(set) {
   return { counts: c, rows: rows, n: list.length };
 }
 
-if (require.main === module) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].forEach(function (set) {
+if (require.main === module) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].forEach(function (set) {
   var res = run(set);
   console.log('— مجموعه‌ی ' + set + ' (' + res.n + ' سؤال)');
   var pct = function (k) { return Math.round(100 * res.counts[k] / res.n) + '%'; };
@@ -361,4 +524,4 @@ if (require.main === module) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].for
   // آستانه‌ی محتاط: هیچ پاسخ نادرستی قبول نیست و همه‌ی نشونه‌های جدی باید هشدار بگیرن
   if (res.counts.wrong > 0) process.exitCode = 1;
 });
-module.exports = { run: run, QUESTIONS: QUESTIONS, QUESTIONS2: QUESTIONS2, QUESTIONS3: QUESTIONS3, QUESTIONS4: QUESTIONS4, QUESTIONS5: QUESTIONS5, QUESTIONS6: QUESTIONS6, QUESTIONS7: QUESTIONS7, QUESTIONS8: QUESTIONS8, QUESTIONS9: QUESTIONS9, QUESTIONS10: QUESTIONS10, QUESTIONS11: QUESTIONS11, QUESTIONS12: QUESTIONS12, QUESTIONS13: QUESTIONS13, QUESTIONS14: QUESTIONS14 };
+module.exports = { run: run, QUESTIONS: QUESTIONS, QUESTIONS2: QUESTIONS2, QUESTIONS3: QUESTIONS3, QUESTIONS4: QUESTIONS4, QUESTIONS5: QUESTIONS5, QUESTIONS6: QUESTIONS6, QUESTIONS7: QUESTIONS7, QUESTIONS8: QUESTIONS8, QUESTIONS9: QUESTIONS9, QUESTIONS10: QUESTIONS10, QUESTIONS11: QUESTIONS11, QUESTIONS12: QUESTIONS12, QUESTIONS13: QUESTIONS13, QUESTIONS14: QUESTIONS14, QUESTIONS15: QUESTIONS15 };
