@@ -23,7 +23,7 @@
     consentOk: 'موافقم', save: 'ذخیره', cancel: 'انصراف', saved: 'ذخیره شد. از «تنظیمات › آزمایشی» بفرستش.',
     report: 'گزارش مشکل', reportPh: 'مشکل رو کوتاه بنویس (بدون اطلاعات شخصی)',
     reportConsent: 'متن گزارش، نسخه‌ی اپ و صفحه‌ای که روش بودی ذخیره می‌شه.',
-    typing: 'دستیار گام داره می‌نویسه…', learn: 'مطلب: ', src: 'منبع: ', chip: 'سؤال داری؟ از دستیار بپرس',
+    typing: 'دستیار گام داره می‌نویسه…', learn: 'مطلب: ', src: 'منبع: ', srcs: 'منابع: ', chip: 'سؤال داری؟ از دستیار بپرس',
     related: 'سؤال‌های مرتبط:', more: 'توضیح کامل',
     // تنظیمات
     labTitle: 'آزمایشی', labSub: 'دستیار گام', on: 'روشن', off: 'خاموش', toggle: 'دستیار گام (آزمایشی)',
@@ -114,11 +114,11 @@
     if (location.hash === '#assistant') { if (api) api.rerender(); } else location.hash = '#assistant';
   }
 
-  // «Thomas, Erdman & Burke (2016), …» → «Thomas et al. (2016)»
+  // «Thomas, Erdman & Burke (2016), …» → «Thomas et al., 2016» (کل فهرست داخل پرانتز نشون داده می‌شه)
   function cite(ref) {
-    var m = /^([^,(]+?)(,[^(]*)?\s*(\(\d{4}\))/.exec(ref);
+    var m = /^([^,(]+?)(,[^(]*)?\s*\((\d{4})\)/.exec(ref);
     if (!m) return ref;
-    return m[1].trim() + (m[2] && !/et al/.test(m[1]) ? ' et al. ' : ' ') + m[3];
+    return m[1].trim() + (m[2] && !/et al/.test(m[1]) ? ' et al.' : '') + ', ' + m[3];
   }
   function linkHtml(l) {
     if (l.learn) {
@@ -158,7 +158,7 @@
     if (links.length) h += '<div class="ga-links">' + links.join('') + '</div>';
     // منبع مدخل‌های منبع‌دار (تغذیه): «نویسنده (سال)»
     var srcs = r.sources || (r.entry && r.entry.sources);
-    if (srcs && srcs.length) h += '<p class="ga-src">' + esc(S.src + srcs.map(function (x) { return cite(x.ref); }).join('؛ ')) + '</p>';
+    if (srcs && srcs.length) h += '<p class="ga-src">' + esc('(' + (srcs.length > 1 ? S.srcs : S.src) + srcs.map(function (x) { return cite(x.ref).replace(/ /g, '\u00a0'); }).join('؛ ') + ')') + '</p>';
     // قدم بعدی در خود اپ (فقط قابلیت‌های واقعی)
     if (r.next) {
       var nl = linkHtml(r.next.learn ? { learn: r.next.learn } : r.next.guide ? { guide: r.next.guide } : { page: r.next.page, label: r.next.label });
