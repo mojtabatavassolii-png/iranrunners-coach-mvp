@@ -373,7 +373,7 @@ test('سنین بالا: سؤال‌های سن به مدخل منتظر تأی�
 });
 
 test('سؤال‌های بی‌پاسخ قبلی به پاسخ‌های تأییدشده‌ی موجود می‌رسن', function () {
-  [['دویدن و افسردگی', 'mood-low'], ['دویدن و اضطراب', 'mood-stress'], ['دویدن پشت سر هم دو روز', 'rest-days'], ['چاق شدم با اینکه میدوم', 'weight-stuck']].forEach(function (c) {
+  [['دویدن و افسردگی', 'mood-low'], ['دویدن و اضطراب', 'mood-stress'], ['دویدن پشت سر هم دو روز', 'rest-days'], ['چاق شدم با اینکه میدوم', 'weight-stuck'], ['دستکش و کلاه زمستون', 'cold'], ['دویدن هر روز ضرر داره', 'rest-days'], ['افت عملکرد', 'overtraining']].forEach(function (c) {
     var r = E.ask(idx, c[0], {}); assert.strictEqual(r.kind, 'answer', c[0]); assert.strictEqual(r.id, c[1], c[0]);
   });
 });
