@@ -347,6 +347,16 @@ test('افت قند: گزارش خود کاربر هشدار جدی می‌گی�
   assert.strictEqual(r.kind, 'pending'); assert.strictEqual(r.id, 'diabetes');
 });
 
+test('نشانه‌های خطر کمر: بی‌اختیاری همراه کمردرد هشدار جدی؛ نشت ادرار بعد زایمان نه', function () {
+  ['کمرم درد میکنه و کنترل ادرارم رو از دست دادم', 'کمردرد دارم و بی اختیاری ادرار پیدا کردم', 'کمرم درد میکنه ادرارم نمیاد', 'بی اختیاری مدفوع دارم', 'دیسک کمرم و نمیتونم ادرار کنم'].forEach(function (q) {
+    assert.strictEqual(E.ask(idx, q, {}).kind, 'urgent', q);
+  });
+  ['موقع دویدن نشت ادرار دارم', 'بعد زایمان بی اختیاری ادرار دارم'].forEach(function (q) {
+    var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'postpartum-running', q);
+  });
+  assert.strictEqual(E.ask(idx, 'کمرم درد میکنه', {}).kind, 'intake');
+});
+
 test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
   var res = EVAL.run(16);
   assert.strictEqual(res.counts.wrong, 0, JSON.stringify(res.rows.filter(function (r) { return r.verdict === 'wrong'; })));
