@@ -39,7 +39,7 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
 });
 
 test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل تازه‌ی بالینی و محیطی منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
-  assert.strictEqual(KB.entries.length, 146);
+  assert.strictEqual(KB.entries.length, 147);
   var ids = {};
   KB.entries.forEach(function (e) {
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'osteoporosis', 'overweight-start', 'running-knee-oa', 'supplements', 'time-of-day']);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'osteoporosis', 'overweight-start', 'running-knee-oa', 'supplements', 'surfaces', 'time-of-day']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 
@@ -392,6 +392,11 @@ test('زمان دویدن: به مدخل منتظر تأیید؛ شکم پر ب�
   ['صبح بدوم یا عصر', 'قبل از خواب بدوم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'time-of-day', q); assert.strictEqual(r.kind, 'pending', q); });
   assert.strictEqual(E.ask(idx, 'با شکم پر بدوم', {}).id, 'food-before');
   assert.strictEqual(E.ask(idx, 'دیشب ۵ ساعت خوابیدم امروز بدوم؟', {}).id, 'sleep');
+});
+
+test('سطح دویدن و تردمیل: به مدخل منتظر تأیید؛ «سطحم» همون سطح برنامه', function () {
+  ['دویدن روی تردمیل با بیرون فرقی داره', 'شیب تردمیل چند بذارم', 'دویدن روی آسفالت بده', 'روی چمن بدوم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'surfaces', q); assert.strictEqual(r.kind, 'pending', q); });
+  assert.strictEqual(E.ask(idx, 'سطحم چرا ۳ شده', {}).id, 'my-level');
 });
 
 test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
