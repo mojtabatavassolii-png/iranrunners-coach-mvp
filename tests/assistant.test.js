@@ -39,7 +39,7 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
 });
 
 test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل تازه‌ی بالینی و محیطی منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
-  assert.strictEqual(KB.entries.length, 149);
+  assert.strictEqual(KB.entries.length, 150);
   var ids = {};
   KB.entries.forEach(function (e) {
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'osteoporosis', 'overweight-start', 'running-knee-oa', 'smoking', 'supplements', 'surfaces', 'time-of-day']);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'osteoporosis', 'overweight-start', 'ramadan', 'running-knee-oa', 'smoking', 'supplements', 'surfaces', 'time-of-day']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 
@@ -401,6 +401,11 @@ test('سطح دویدن و تردمیل: به مدخل منتظر تأیید؛ �
 
 test('سیگار و الکل: به مدخل‌های منتظر تأیید', function () {
   [['سیگار میکشم بدوم', 'smoking'], ['قلیان میکشم بدوم', 'smoking'], ['الکل و دویدن', 'alcohol'], ['الکل بعد تمرین', 'alcohol']].forEach(function (c) { var r = E.ask(idx, c[0], {}); assert.strictEqual(r.id, c[1], c[0]); assert.strictEqual(r.kind, 'pending', c[0]); });
+});
+
+test('رمضان: سؤال‌های روزه به مدخل منتظر تأیید؛ ناشتا دویدن همون مدخل خودش', function () {
+  ['روزه بدوم', 'دویدن در ماه رمضان', 'بعد از افطار بدوم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'ramadan', q); assert.strictEqual(r.kind, 'pending', q); });
+  assert.strictEqual(E.ask(idx, 'صبح ناشتا بدوم', {}).id, 'fasted-run');
 });
 
 test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
