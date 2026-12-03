@@ -39,7 +39,7 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
 });
 
 test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل تازه‌ی بالینی و محیطی منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
-  assert.strictEqual(KB.entries.length, 150);
+  assert.strictEqual(KB.entries.length, 151);
   var ids = {};
   KB.entries.forEach(function (e) {
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'osteoporosis', 'overweight-start', 'ramadan', 'running-knee-oa', 'smoking', 'supplements', 'surfaces', 'time-of-day']);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'osteoporosis', 'overweight-start', 'ramadan', 'running-knee-oa', 'smoking', 'street-safety', 'supplements', 'surfaces', 'time-of-day']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 
@@ -406,6 +406,10 @@ test('سیگار و الکل: به مدخل‌های منتظر تأیید', fun
 test('رمضان: سؤال‌های روزه به مدخل منتظر تأیید؛ ناشتا دویدن همون مدخل خودش', function () {
   ['روزه بدوم', 'دویدن در ماه رمضان', 'بعد از افطار بدوم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'ramadan', q); assert.strictEqual(r.kind, 'pending', q); });
   assert.strictEqual(E.ask(idx, 'صبح ناشتا بدوم', {}).id, 'fasted-run');
+});
+
+test('ایمنی خیابان: شب و هندزفری به مدخل منتظر تأیید', function () {
+  ['شب بدوم امنه', 'دویدن با هندزفری خطر داره', 'لباس شبرنگ'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'street-safety', q); assert.strictEqual(r.kind, 'pending', q); });
 });
 
 test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
