@@ -39,7 +39,7 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
 });
 
 test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل تازه‌ی بالینی و محیطی منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
-  assert.strictEqual(KB.entries.length, 151);
+  assert.strictEqual(KB.entries.length, 152);
   var ids = {};
   KB.entries.forEach(function (e) {
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'osteoporosis', 'overweight-start', 'ramadan', 'running-knee-oa', 'smoking', 'street-safety', 'supplements', 'surfaces', 'time-of-day']);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'music', 'osteoporosis', 'overweight-start', 'ramadan', 'running-knee-oa', 'smoking', 'street-safety', 'supplements', 'surfaces', 'time-of-day']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 
@@ -258,7 +258,7 @@ test('سلام همراه سؤال: سلام جدا از متن پاسخ (اسم
 });
 
 test('بی‌جواب و خارج از حوزه: پیشنهاد به‌جای دست خالی', function () {
-  var n = E.ask(idx, 'بهترین آهنگ برای دویدن چیه', {});
+  var n = E.ask(idx, 'دویدن با کالسکه', {});
   assert.ok(n.kind === 'none' || n.kind === 'suggest');
   assert.ok(n.suggestions.length >= 1);
   var o = E.ask(idx, 'قیمت بلیت هواپیما', {});
@@ -410,6 +410,11 @@ test('رمضان: سؤال‌های روزه به مدخل منتظر تأیید
 
 test('ایمنی خیابان: شب و هندزفری به مدخل منتظر تأیید', function () {
   ['شب بدوم امنه', 'دویدن با هندزفری خطر داره', 'لباس شبرنگ'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'street-safety', q); assert.strictEqual(r.kind, 'pending', q); });
+});
+
+test('موسیقی: به مدخل منتظر تأیید؛ هندزفری همچنان ایمنی خیابان', function () {
+  ['موسیقی موقع دویدن انگیزه میده', 'موسیقی گوش بدم موقع دویدن', 'آهنگ برای دویدن'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'music', q); assert.strictEqual(r.kind, 'pending', q); });
+  assert.strictEqual(E.ask(idx, 'دویدن با هندزفری خطر داره', {}).id, 'street-safety');
 });
 
 test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
