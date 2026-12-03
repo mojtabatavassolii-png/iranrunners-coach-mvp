@@ -39,7 +39,7 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
 });
 
 test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل تازه‌ی بالینی و محیطی منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
-  assert.strictEqual(KB.entries.length, 142);
+  assert.strictEqual(KB.entries.length, 143);
   var ids = {};
   KB.entries.forEach(function (e) {
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'asthma', 'blood-pressure', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'osteoporosis', 'overweight-start', 'running-knee-oa']);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'asthma', 'blood-pressure', 'carbon-shoes', 'diabetes', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'osteoporosis', 'overweight-start', 'running-knee-oa']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 
@@ -363,6 +363,13 @@ test('سرماخوردگی و بیماری: به مدخل منتظر تأیید�
   });
   assert.strictEqual(E.ask(idx, 'حالم خوب نیست', {}).id, 'mood-low');
   assert.strictEqual(E.ask(idx, 'بیماری قلبی دارم بدوم', {}).id, 'walk-safe');
+});
+
+test('سنین بالا: سؤال‌های سن به مدخل منتظر تأیید؛ پیاده‌روی با سن بالا همون مدخل ایمنی', function () {
+  ['۶۰ سالمه بدوم', 'سنم بالاست دویدن برام خطر داره', 'دونده های مسن', 'چرا برنامه من برای سن ۵۰ کندتر پیش میره'].forEach(function (q) {
+    var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'masters', q); assert.strictEqual(r.kind, 'pending', q);
+  });
+  assert.strictEqual(E.ask(idx, 'سنم بالاست پیاده روی کنم', { walk: true }).id, 'walk-safe');
 });
 
 test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
