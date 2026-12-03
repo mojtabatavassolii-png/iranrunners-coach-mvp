@@ -38,8 +38,8 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
   assert.ok(!e.approved && !e.sources);
 });
 
-test('ساختار پایگاه دانش: ۱۳۷ مدخل، فقط مدخل‌های آلودگی هوا، کفش کربنی، آرتروز زانو، فشار خون، قلب و دیابت منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
-  assert.strictEqual(KB.entries.length, 137);
+test('ساختار پایگاه دانش: ۱۳۸ مدخل، فقط مدخل‌های آلودگی هوا، کفش کربنی، آرتروز زانو، فشار خون، قلب، دیابت و آسم منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
+  assert.strictEqual(KB.entries.length, 138);
   var ids = {};
   KB.entries.forEach(function (e) {
     assert.ok(!ids[e.id], 'شناسه‌ی تکراری ' + e.id); ids[e.id] = 1;
@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۳۷ مدخل، فقط مدخل‌ه
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'blood-pressure', 'carbon-shoes', 'diabetes', 'heart-risk', 'running-knee-oa']);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'asthma', 'blood-pressure', 'carbon-shoes', 'diabetes', 'heart-risk', 'running-knee-oa']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 

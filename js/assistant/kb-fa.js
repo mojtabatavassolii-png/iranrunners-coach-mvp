@@ -414,6 +414,18 @@
           { ref: 'Kanaley et al. (2022), Exercise/physical activity in individuals with type 2 diabetes: ACSM consensus statement, Med Sci Sports Exerc 54(2):353–368', verified: 'abstract' },
           { ref: 'Braschler et al. (2026), Diabetes mellitus and long-distance running: a systematic review, Sports Med Open 12(1):111', verified: 'abstract' }],
         note: 'بازبینی‌نشده (۲۰۲۶-۱۲-۰۳). «افت قند چند ساعت بعد»: افت بی‌علامت ۶ تا ۱۵ ساعت بعد در ۲۷ دونده‌ی (عمدتاً نوع ۱) Braschler 2026.' },
+      // آسم ورزشی: پیش‌نویس منبع‌دار، منتظر تأیید صاحب پروژه (knowledge/asthma/). اسم و دوز دارو عمداً نیومده.
+      // «تنگی نفس» در پیام همیشه هشدار جدی می‌گیره، قبل از این مدخل.
+      { id: 'asthma', topic: 'آسیب‌های رایج', q: 'آسم ورزشی دارم، بدوم؟',
+        phrases: ['آسم ورزشی', 'آسم دارم بدوم', 'خس خس بعد دویدن', 'سرفه بعد دویدن', 'اسپری آسم قبل دویدن', 'آسم و دویدن', 'سینه ام خس خس میکنه بعد تمرین'],
+        keywords: ['آسم', 'خس‌خس', 'خسخس', 'اسپری'],
+        answer: '', pendingText: PENDING, links: [], safety: 'caution', source: '', status: 'pending', review: 'unreviewed',
+        draft: 'سرفه، خس‌خس یا تنگی نفس که حین یا کمی بعد از ورزش شدید میاد ممکنه انقباض راه هوایی ناشی از ورزش (آسم ورزشی) باشه؛ تشخیصش با تست پزشکیه. راهنماهای بالینی داروی استنشاقی قبل از ورزش رو توصیه کردن که باید پزشک تجویز کنه. گرم کردنی که چند بخش تند کوتاه داره در مطالعه‌ها این انقباض رو کمتر کرده، و در هوای سرد پوشوندن دهان و بینی ممکنه کمک کنه. در کسانی که آسم داشتن، ورزش منظم آمادگی هوازی رو بالا برده بدون این‌که آسم بدتر بشه.',
+        sources: [{ ref: 'Parsons et al. (2013), An official American Thoracic Society clinical practice guideline: exercise-induced bronchoconstriction, Am J Respir Crit Care Med 187(9):1016–1027', verified: 'abstract' },
+          { ref: 'Stickland et al. (2012), Effect of warm-up exercise on exercise-induced bronchoconstriction, Med Sci Sports Exerc 44(3):383–391', verified: 'abstract' },
+          { ref: 'Hanstock et al. (2020), Exercise in sub-zero temperatures and airway health, Front Sports Act Living 2:34', verified: 'abstract' },
+          { ref: 'Carson et al. (2013), Physical training for asthma, Cochrane Database Syst Rev', verified: 'secondary' }],
+        note: 'بازبینی‌نشده (۲۰۲۶-۱۲-۰۳). Carson 2013 از خلاصه‌ی منتشرشده در Sao Paulo Med J 132(3):193–194 خونده شد.' },
       { id: 'walk-to-run', topic: 'پیاده‌روی', q: 'کی می‌تونم از پیاده‌روی به دویدن برم؟',
         phrases: ['شروع دویدن', 'از پیاده روی به دو', 'دو و پیاده', 'میخوام دویدن رو شروع کنم', 'تازه کارم'],
         keywords: ['شروع دویدن', 'دو-پیاده', 'تازه‌کار'],
