@@ -339,4 +339,12 @@ test('آزمون مجموعه‌ی ۱۵ (بازبینی گسترده): صفر ن
   assert.ok(res.counts.correct / res.n >= 0.9, res.counts.correct + '/' + res.n);
 });
 
+test('افت قند: گزارش خود کاربر هشدار جدی می‌گیره؛ سؤال عمومی دیابت به مدخل منتظر تأیید', function () {
+  ['قندم افتاد موقع دویدن', 'وسط تمرین قندم افت کرد', 'افت قند دارم چیکار کنم', 'قندم خیلی پایینه', 'هیپو شدم'].forEach(function (q) {
+    assert.strictEqual(E.ask(idx, q, {}).kind, 'urgent', q);
+  });
+  var r = E.ask(idx, 'دیابت دارم بدوم؟', {});
+  assert.strictEqual(r.kind, 'pending'); assert.strictEqual(r.id, 'diabetes');
+});
+
 console.log(passed + ' تست دستیار گذشت');
