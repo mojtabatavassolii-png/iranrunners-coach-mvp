@@ -6461,15 +6461,10 @@
         ['#learn', 'book', T('tabs.learn'), T('profile.rowLearn')],
         ['#gait', 'gait', T('profile.tabs.gait'), lastGait && lastGait.v >= 2 && lastGait.score != null ? T('profile.rowGaitLast', { d: faDate(lastGait.date), s: lastGait.score }) : T('profile.rowGait')]
       ]) +
+      // ترجیحات: یک ردیف «تنظیمات» به‌جای تکرار تک‌تک بخش‌های صفحه‌ی تنظیمات؛ همگام‌سازی سلامت و حریم خصوصی جدا می‌مونن
       listGroup(T('profile.groups.prefs'), [
-        ['#settings', 'lang', T('settingsPage.lang'), (I.getLang() === 'fa' ? 'فارسی' : 'English') + T('progress.sep') + T('units.' + I.getUnits()), 'lang'],
-        ['#settings', 'cal', T('settingsPage.cal'), T('settings.' + I.getCalendar()), 'cal'],
-        C.cycleAllowed(p) ? ['#settings', 'health', T('settingsPage.health'), T((p.cycle || {}).enabled ? 'settingsPage.cycleOn' : 'settingsPage.cycleOff'), 'health'] : null,
-        ['#settings', 'person', T('settingsPage.person'), T('settingsPage.personSub', { age: p.age, n: lv.level }), 'person'],
-        // اپ نیتیو نصب لازم نداره
-        P.isNative ? null : ['#settings', 'install', T('install.title'), T('install.short.' + installMode()), 'install'],
+        ['#settings', 'gear', T('settingsPage.title'), T('profile.rowSettings')],
         P.health.supported() ? ['#settings', 'watch', T('sync.title', { name: healthName() }), T(healthOn() ? 'sync.subOn' : 'sync.subOff'), 'sync'] : null,
-        ['#settings', 'data', T('settingsPage.data'), T('profile.statsVal', { c: Object.keys(state.checkins).length, d: Object.keys(state.done).length }), 'data'],
         // صفحه‌ی عمومی حریم خصوصی و پشتیبانی (همون لینکی که در فروشگاه‌های اپ ثبت می‌شه)
         ['privacy.html' + (I.getLang() === 'en' ? '?lang=en' : ''), 'shield', T('profile.privacy'), T('profile.privacySub')]
       ]) + '<section class="card">' + signOutBlock() + '</section>' +
@@ -6557,6 +6552,7 @@
 
   // ---------- تنظیمات: دسته‌های جمع‌وبازشونده ----------
   var SET_ICONS = {
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     shield: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>',
     lang: '<path d="M4 5h8M8 3v2M5.5 5c.8 3.5 3.3 6.2 6.5 7.5M11 5c-.8 4-3.4 7.2-7 8.5"/><path d="M13 21l4-9 4 9M14.5 18h5"/>',
     cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',

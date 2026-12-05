@@ -38,7 +38,7 @@ test('polarized: متن خنثی، بازبینی‌نشده، بدون عدد �
   assert.ok(!e.approved && !e.sources);
 });
 
-test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل تازه‌ی بالینی و محیطی منتظر تأیید، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
+test('ساختار پایگاه دانش: ۱۵۴ مدخل، هیچ مدخلی منتظر تأیید نیست (همه تأییدشده ۲۰۲۶-۱۲-۰۵)، مدخل‌های منبع‌دار تأییدشده، پیوندها معتبر', function () {
   assert.strictEqual(KB.entries.length, 154);
   var ids = {};
   KB.entries.forEach(function (e) {
@@ -55,8 +55,8 @@ test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'foot-gear', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'music', 'osteoporosis', 'overweight-start', 'ramadan', 'runner-gi', 'running-knee-oa', 'smoking', 'street-safety', 'supplements', 'surfaces', 'time-of-day']);
-  assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), []);
+  assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 11);
 });
 
 test('هر مدخل با عنوان خودش پیدا می‌شه (بدون جواب نادرست)', function () {
@@ -344,7 +344,7 @@ test('افت قند: گزارش خود کاربر هشدار جدی می‌گی�
     assert.strictEqual(E.ask(idx, q, {}).kind, 'urgent', q);
   });
   var r = E.ask(idx, 'دیابت دارم بدوم؟', {});
-  assert.strictEqual(r.kind, 'pending'); assert.strictEqual(r.id, 'diabetes');
+  assert.strictEqual(r.kind, 'answer'); assert.strictEqual(r.id, 'diabetes');
 });
 
 test('نشانه‌های خطر کمر: بی‌اختیاری همراه کمردرد هشدار جدی؛ نشت ادرار بعد زایمان نه', function () {
@@ -359,7 +359,7 @@ test('نشانه‌های خطر کمر: بی‌اختیاری همراه کمر
 
 test('سرماخوردگی و بیماری: به مدخل منتظر تأیید، نه پاسخ نامربوط یا «خارج از تخصص»', function () {
   ['سرما خوردم بدوم؟', 'سرماخوردگی دارم میتونم تمرین کنم', 'تب دارم بدوم', 'گلودرد دارم برم دویدن', 'آنفولانزا دارم', 'مریض بودم یک هفته تمرین نکردم'].forEach(function (q) {
-    var r = E.ask(idx, q, {}); assert.strictEqual(r.kind, 'pending', q); assert.strictEqual(r.id, 'illness-cold', q);
+    var r = E.ask(idx, q, {}); assert.strictEqual(r.kind, 'answer', q); assert.strictEqual(r.id, 'illness-cold', q);
   });
   assert.strictEqual(E.ask(idx, 'حالم خوب نیست', {}).id, 'mood-low');
   assert.strictEqual(E.ask(idx, 'بیماری قلبی دارم بدوم', {}).id, 'walk-safe');
@@ -367,7 +367,7 @@ test('سرماخوردگی و بیماری: به مدخل منتظر تأیید�
 
 test('سنین بالا: سؤال‌های سن به مدخل منتظر تأیید؛ پیاده‌روی با سن بالا همون مدخل ایمنی', function () {
   ['۶۰ سالمه بدوم', 'سنم بالاست دویدن برام خطر داره', 'دونده های مسن', 'چرا برنامه من برای سن ۵۰ کندتر پیش میره'].forEach(function (q) {
-    var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'masters', q); assert.strictEqual(r.kind, 'pending', q);
+    var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'masters', q); assert.strictEqual(r.kind, 'answer', q);
   });
   assert.strictEqual(E.ask(idx, 'سنم بالاست پیاده روی کنم', { walk: true }).id, 'walk-safe');
 });
@@ -379,56 +379,68 @@ test('سؤال‌های بی‌پاسخ قبلی به پاسخ‌های تأیی
 });
 
 test('مکمل‌ها: به مدخل منتظر تأیید؛ کافئین، آهن و پروتئین همون مدخل‌های خودشون', function () {
-  ['کراتین بخورم', 'بتا آلانین', 'ویتامین دی', 'مکمل بخورم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'supplements', q); assert.strictEqual(r.kind, 'pending', q); });
+  ['کراتین بخورم', 'بتا آلانین', 'ویتامین دی', 'مکمل بخورم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'supplements', q); assert.strictEqual(r.kind, 'answer', q); });
   [['کافئین', 'caffeine'], ['قرص آهن بخورم', 'iron'], ['پروتئین وی', 'protein']].forEach(function (c) { assert.strictEqual(E.ask(idx, c[0], {}).id, c[1], c[0]); });
 });
 
 test('تنفس: به مدخل منتظر تأیید؛ تنگی نفس همچنان هشدار جدی', function () {
-  ['از دهن نفس بکشم یا بینی', 'نفس کشیدن موقع دویدن'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'breathing', q); assert.strictEqual(r.kind, 'pending', q); });
+  ['از دهن نفس بکشم یا بینی', 'نفس کشیدن موقع دویدن'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'breathing', q); assert.strictEqual(r.kind, 'answer', q); });
   ['تنگی نفس دارم', 'نفسم بالا نمیاد'].forEach(function (q) { assert.strictEqual(E.ask(idx, q, {}).kind, 'urgent', q); });
 });
 
 test('زمان دویدن: به مدخل منتظر تأیید؛ شکم پر به غذای قبل تمرین؛ کم‌خوابی همون مدخل خواب', function () {
-  ['صبح بدوم یا عصر', 'قبل از خواب بدوم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'time-of-day', q); assert.strictEqual(r.kind, 'pending', q); });
+  ['صبح بدوم یا عصر', 'قبل از خواب بدوم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'time-of-day', q); assert.strictEqual(r.kind, 'answer', q); });
   assert.strictEqual(E.ask(idx, 'با شکم پر بدوم', {}).id, 'food-before');
   assert.strictEqual(E.ask(idx, 'دیشب ۵ ساعت خوابیدم امروز بدوم؟', {}).id, 'sleep');
 });
 
 test('سطح دویدن و تردمیل: به مدخل منتظر تأیید؛ «سطحم» همون سطح برنامه', function () {
-  ['دویدن روی تردمیل با بیرون فرقی داره', 'شیب تردمیل چند بذارم', 'دویدن روی آسفالت بده', 'روی چمن بدوم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'surfaces', q); assert.strictEqual(r.kind, 'pending', q); });
+  ['دویدن روی تردمیل با بیرون فرقی داره', 'شیب تردمیل چند بذارم', 'دویدن روی آسفالت بده', 'روی چمن بدوم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'surfaces', q); assert.strictEqual(r.kind, 'answer', q); });
   assert.strictEqual(E.ask(idx, 'سطحم چرا ۳ شده', {}).id, 'my-level');
 });
 
 test('سیگار و الکل: به مدخل‌های منتظر تأیید', function () {
-  [['سیگار میکشم بدوم', 'smoking'], ['قلیان میکشم بدوم', 'smoking'], ['الکل و دویدن', 'alcohol'], ['الکل بعد تمرین', 'alcohol']].forEach(function (c) { var r = E.ask(idx, c[0], {}); assert.strictEqual(r.id, c[1], c[0]); assert.strictEqual(r.kind, 'pending', c[0]); });
+  [['سیگار میکشم بدوم', 'smoking'], ['قلیان میکشم بدوم', 'smoking'], ['الکل و دویدن', 'alcohol'], ['الکل بعد تمرین', 'alcohol']].forEach(function (c) { var r = E.ask(idx, c[0], {}); assert.strictEqual(r.id, c[1], c[0]); assert.strictEqual(r.kind, 'answer', c[0]); });
 });
 
 test('رمضان: سؤال‌های روزه به مدخل منتظر تأیید؛ ناشتا دویدن همون مدخل خودش', function () {
-  ['روزه بدوم', 'دویدن در ماه رمضان', 'بعد از افطار بدوم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'ramadan', q); assert.strictEqual(r.kind, 'pending', q); });
+  ['روزه بدوم', 'دویدن در ماه رمضان', 'بعد از افطار بدوم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'ramadan', q); assert.strictEqual(r.kind, 'answer', q); });
   assert.strictEqual(E.ask(idx, 'صبح ناشتا بدوم', {}).id, 'fasted-run');
 });
 
 test('ایمنی خیابان: شب و هندزفری به مدخل منتظر تأیید', function () {
-  ['شب بدوم امنه', 'دویدن با هندزفری خطر داره', 'لباس شبرنگ'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'street-safety', q); assert.strictEqual(r.kind, 'pending', q); });
+  ['شب بدوم امنه', 'دویدن با هندزفری خطر داره', 'لباس شبرنگ'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'street-safety', q); assert.strictEqual(r.kind, 'answer', q); });
 });
 
 test('موسیقی: به مدخل منتظر تأیید؛ هندزفری همچنان ایمنی خیابان', function () {
-  ['موسیقی موقع دویدن انگیزه میده', 'موسیقی گوش بدم موقع دویدن', 'آهنگ برای دویدن'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'music', q); assert.strictEqual(r.kind, 'pending', q); });
+  ['موسیقی موقع دویدن انگیزه میده', 'موسیقی گوش بدم موقع دویدن', 'آهنگ برای دویدن'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'music', q); assert.strictEqual(r.kind, 'answer', q); });
   assert.strictEqual(E.ask(idx, 'دویدن با هندزفری خطر داره', {}).id, 'street-safety');
 });
 
 test('شکل پا و تجهیزات: به مدخل منتظر تأیید؛ درد جلوی زانو و کفش همون مدخل‌های خودشون', function () {
-  ['پای صاف دارم بدوم', 'کفی طبی', 'کینزیو تیپ', 'ناخن پام سیاه شده'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'foot-gear', q); assert.strictEqual(r.kind, 'pending', q); });
+  ['پای صاف دارم بدوم', 'کفی طبی', 'کینزیو تیپ', 'ناخن پام سیاه شده'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'foot-gear', q); assert.strictEqual(r.kind, 'answer', q); });
   assert.strictEqual(E.ask(idx, 'درد جلوی زانو', {}).id, 'knee-front');
   assert.strictEqual(E.ask(idx, 'چه کفشی بخرم', {}).id, 'shoes');
 });
 
 test('گوارش دونده: به مدخل منتظر تأیید (به‌جز سؤال‌های «درد»)؛ گرفتگی عضله و پهلودرد همون مدخل‌های خودشون', function () {
-  ['اسهال دونده', 'تهوع بعد دویدن', 'قبل دویدن دستشویی برم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'runner-gi', q); assert.strictEqual(r.kind, 'pending', q); });
+  ['اسهال دونده', 'تهوع بعد دویدن', 'قبل دویدن دستشویی برم'].forEach(function (q) { var r = E.ask(idx, q, {}); assert.strictEqual(r.id, 'runner-gi', q); assert.strictEqual(r.kind, 'answer', q); });
   // «درد» یا «گرفتگی» مسیر محتاطانه‌ی درد رو می‌گیره و مدخل منتظر تأیید جاش رو نمی‌گیره (رفتار ایمنی موتور)
   ['دل درد موقع دویدن', 'گرفتگی معده'].forEach(function (q) { assert.notStrictEqual(E.ask(idx, q, {}).kind, 'pending', q); });
   assert.strictEqual(E.ask(idx, 'حین دویدن عضله ام گرفت', {}).id, 'cramp');
   assert.strictEqual(E.ask(idx, 'حین دویدن پهلوم درد میگیره', {}).id, 'side-stitch');
+});
+
+test('v238: هشدار جدی برای خون در مدفوع، تپش قلب و بند اومدن نفس؛ کمردرد شخصی به معاینه؛ دیسک گردن به پاسخ کمردرد نمی‌ره', function () {
+  ['بعد دویدن خون در مدفوعم دیدم', 'مدفوعم سیاه شده', 'مدفوعم یکم خونی بود', 'موقع دویدن تپش قلب میگیرم', 'ضربانم نامنظم میشه', 'موقع دویدن نفسم بند میاد', 'نفسم بند اومد'].forEach(function (q) {
+    assert.strictEqual(E.ask(idx, q, {}).kind, 'urgent', q);
+  });
+  ['قلبم موقع دویدن تند میزنه طبیعیه', 'اسهال دونده', 'دل درد موقع دویدن'].forEach(function (q) { assert.notStrictEqual(E.ask(idx, q, {}).kind, 'urgent', q); });
+  assert.strictEqual(E.ask(idx, 'دل درد موقع دویدن', {}).id, 'runner-gi');
+  assert.strictEqual(E.ask(idx, 'کمرم درد میکنه', {}).kind, 'intake');
+  assert.strictEqual(E.ask(idx, 'دویدن برای کمر بده', {}).id, 'low-back');
+  ['دیسک گردن دارم بدوم', 'دیسک گردن'].forEach(function (q) { assert.notStrictEqual(E.ask(idx, q, {}).id, 'low-back', q); });
+  assert.strictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).length, 0);
 });
 
 test('آزمون مجموعه‌ی ۱۶ (پیاده‌رو): صفر نادرست، حداقل ۹۰٪ درست؛ سرگیجه و افت قند هشدار جدی', function () {
