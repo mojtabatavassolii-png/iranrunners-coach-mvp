@@ -55,7 +55,7 @@ test('ساختار پایگاه دانش: ۱۴۱ مدخل، فقط ده مدخل
       if (l.page) assert.ok(/^#[a-z]+$/.test(l.page) && l.label, 'صفحه ' + l.page);
     });
   });
-  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'foot-gear', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'music', 'osteoporosis', 'overweight-start', 'ramadan', 'running-knee-oa', 'runner-gi', 'smoking', 'street-safety', 'supplements', 'surfaces', 'time-of-day']);
+  assert.deepStrictEqual(KB.entries.filter(function (e) { return e.status === 'pending'; }).map(function (e) { return e.id; }).sort(), ['air-pollution', 'alcohol', 'asthma', 'blood-pressure', 'breathing', 'carbon-shoes', 'diabetes', 'foot-gear', 'heart-risk', 'illness-cold', 'low-back', 'masters', 'music', 'osteoporosis', 'overweight-start', 'ramadan', 'runner-gi', 'running-knee-oa', 'smoking', 'street-safety', 'supplements', 'surfaces', 'time-of-day']);
   assert.strictEqual(KB.entries.filter(function (e) { return e.topic === 'تغذیه‌ی ورزشی' && e.status === 'ok' && e.sources; }).length, 9);
 });
 
