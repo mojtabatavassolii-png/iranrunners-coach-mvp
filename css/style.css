@@ -757,7 +757,8 @@ body.has-tabbar #app { max-width: 720px; margin: 0 auto; }
   -webkit-tap-highlight-color: transparent; text-align: center;
 }
 .tab-ico { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px; transition: background .18s, color .18s; }
-.tabbar a:hover { color: var(--primary); }
+/* هاور فقط با ماوس؛ روی گوشی بعد از لمس رنگ طلایی روی تب قبلی نمی‌مونه */
+@media (hover: hover) { .tabbar a:hover { color: var(--primary); } }
 .tabbar a.is-active { color: var(--primary); font-weight: 800; }
 .tabbar a.is-active .tab-ico { background: var(--primary-soft); color: var(--primary); }
 .tabbar a.is-active .tab-ico svg { stroke-width: 2.3; }

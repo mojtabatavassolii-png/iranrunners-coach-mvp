@@ -410,8 +410,9 @@
       var sg = C.walkLevelSuggestion(p, now, state);
       if (sg) notify({ key: 'wlevel-' + sg.to + '-' + p.startDate, k: 'success', m: 'wlevel', p: { from: sg.from, to: sg.to }, href: '#home' });
     } else {
-      // وقت تست فیتنس (هفته‌ای یک‌بار تا ثبت تست)
-      var rem = C.fitnessReminder(p, now);
+      // وقت تست فیتنس (هفته‌ای یک‌بار تا ثبت تست)؛ روز ساخت برنامه نه، تا پیام «برنامه‌ات ساخته شد» تنها بمونه (از فردا می‌آد)
+      var madeToday = p.createdAt && !isNaN(new Date(p.createdAt)) && C.dateKey(new Date(p.createdAt)) === todayKey;
+      var rem = !madeToday && C.fitnessReminder(p, now);
       if (rem) notify({ key: 'fit-' + C.dateKey(C.weekStart(now)), k: 'info', m: 'fit', href: '#fitness' });
     }
   }

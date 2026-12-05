@@ -490,6 +490,9 @@ test('سنسور ضربان: اتصال، عدد زنده، ذخیره‌ی می
 // ---------- پیام‌ها: کل پیام قابل زدنه، بدون خط پیوند جدا ----------
 test('پیام‌ها: زدن روی خود پیام به مقصدش می‌بره', async ({ page }) => {
   await onboard(page);
+  // روز ساخت برنامه یادآوری تست فیتنس نمی‌آد (فقط پیام خوش‌آمد و برنامه‌ی ساخته‌شده)
+  const keys = await page.evaluate(() => (JSON.parse(localStorage.getItem('iranrunners-coach-mvp-v1')).inbox || []).map((n) => n.key));
+  expect(keys.some((k) => /^fit-/.test(k))).toBe(false);
   await page.locator('#bell').click();
   const msg = page.locator('#inbox a.nf-go').first();
   await expect(msg).toBeVisible();
